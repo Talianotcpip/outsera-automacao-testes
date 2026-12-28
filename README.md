@@ -37,7 +37,10 @@ Projeto da avaliação de automação de testes da Outsera. Contém:
 │   ├── config.ts                  # BASE_URL, porta, usuário e dados de checkout fictícios
 │   ├── loja.ts                    # Liga/desliga a loja nos testes (usado pela API e pelo E2E)
 │   ├── world.ts                   # World do Cucumber: navegador e páginas de cada cenário
-│   └── hooks.ts                   # Antes/depois: liga a loja, abre/fecha navegador, tira o print
+│   ├── hooks.ts                   # Antes/depois: liga a loja, abre/fecha navegador, tira o print
+│   ├── ficha.ts                   # Ficha da falha (terminal e relatório do Cucumber)
+│   ├── replay.ts                  # Replay do cenário (trace do Playwright)
+│   └── ver.ts                     # Roda uma feature gravando o replay (npm run ver:login / ver:checkout)
 ├── scripts/
 │   └── resumo-ci.ts               # Resumo em Markdown dos resultados (página da execução no GitHub Actions)
 ├── evidencias/                    # Cópia versionada dos relatórios
@@ -96,6 +99,7 @@ No Linux, se o Chromium não abrir por falta de bibliotecas do sistema, use `npx
 | `npm test` | Executa API e, se passar, E2E |
 | `npm run test:api` | Somente testes de API (sobe a loja automaticamente) |
 | `npm run test:e2e` | Somente testes E2E (sobe a loja automaticamente) |
+| `npm run ver:login` / `npm run ver:checkout` | Roda só aquela feature, grava o replay de cada cenário e mostra os comandos para abrir |
 | `npm run typecheck` | Verifica os tipos TypeScript |
 | `npm run report:api` | Abre o relatório HTML da API |
 | `npm run report:resumo` | Mostra no terminal o resumo (tabela) dos últimos resultados de API e E2E |
@@ -130,6 +134,31 @@ Para ver um relatório HTML, abra o arquivo no navegador (no VS Code: clique com
 Cópia de uma execução do pipeline (artifact baixado do GitHub Actions, ver seção 8): `evidencias/pipeline/api/index.html`, `evidencias/pipeline/api.json`, `evidencias/pipeline/cucumber/relatorio.html` e `evidencias/pipeline/cucumber/relatorio.json`.
 
 Ao fim de **cada cenário** E2E, o hook `After` anexa um print da tela com o **nome do cenário**. Ele serve de evidência da validação final, inclusive das rejeições esperadas (login negado, cartão inválido, endereço incompleto). Em caso de falha, o nome do print começa com `FALHA - `.
+
+### Ficha da falha e replay
+
+Quando um cenário E2E falha, uma ficha aparece no terminal e no relatório do Cucumber, junto do print (clique em **2 hooks** no cenário). O que não dá para descobrir com segurança sai como `não identificado`. Exemplo, com a loja alterada de propósito para aceitar cartão inválido:
+
+```
+===== FICHA DA FALHA =====
+Cenário:     Pagamento com cartão inválido é rejeitado
+Tela:        http://localhost:3333/confirmacao
+Elemento:    getByRole('alert')
+Page Object: CheckoutPage
+Campo:       mensagemErro
+Esperado:    "Não foi possível concluir a compra."
+Recebido:    elemento não encontrado na tela
+APIs:
+  1. POST /api/auth/login -> 200
+  2. GET /api/produtos -> 200
+  3. POST /api/pedidos -> 201
+Replay:      npx playwright show-trace reports/traces/pagamento-com-cartao-invalido-e-rejeitado.zip
+==========================
+```
+
+O replay mostra o cenário passo a passo no Trace Viewer do Playwright. Ele é gravado em `reports/traces/` quando o cenário falha ou ao usar `npm run ver:login` e `npm run ver:checkout`. Para abrir, copie o comando mostrado no terminal (`npx playwright show-trace ...`).
+
+> **O replay não é publicado pelo pipeline**, porque pode conter dados sensíveis (senha, token e corpo das requisições). Ele fica só na máquina onde o teste rodou.
 
 **Atualizar as evidências** depois de rodar os testes (PowerShell):
 
@@ -276,7 +305,7 @@ Arquivo: `.github/workflows/testes.yml`. Roda a cada **push** e **pull request**
 4. `npm run test:api` — o `globalSetup` liga a loja (`support/loja.ts`) e confere o `/health`.
 5. `npm run test:e2e` — roda **mesmo se a API falhar**; o `BeforeAll` liga a loja pela mesma função.
 6. `npm run report:resumo` — escreve em `$GITHUB_STEP_SUMMARY` uma tabela com total, aprovados, reprovados e duração de API e E2E, mais a lista de falhas (se houver). Ela aparece na página da execução, aba **Summary**. Usa só o Node.js, sem biblioteca extra.
-7. Publica a pasta `reports/` como artifact **relatorios-de-teste**, mesmo com falhas. O artifact fica guardado por 90 dias.
+7. Publica a pasta `reports/` (menos `reports/traces/`) como artifact **relatorios-de-teste**, mesmo com falhas. O artifact fica guardado por 90 dias.
 
 Qualquer teste reprovado deixa a execução vermelha (o código de saída é preservado).
 

@@ -5,6 +5,7 @@ import { ProdutosPage } from '../pages/ProdutosPage.ts';
 import { CarrinhoPage } from '../pages/CarrinhoPage.ts';
 import { CheckoutPage } from '../pages/CheckoutPage.ts';
 import { ConfirmacaoPage } from '../pages/ConfirmacaoPage.ts';
+import { anotarCampos, type CampoUsado, type ChamadaApi } from './ficha.ts';
 
 // Cada cenário recebe um World novo, com contexto de navegador e páginas próprios.
 export class LojaWorld extends World {
@@ -15,6 +16,9 @@ export class LojaWorld extends World {
   carrinho!: CarrinhoPage;
   checkout!: CheckoutPage;
   confirmacao!: ConfirmacaoPage;
+  // Anotações usadas só na ficha da falha.
+  apis: ChamadaApi[] = [];
+  campos: CampoUsado[] = [];
 
   criarPaginas(page: Page): void {
     this.page = page;
@@ -23,6 +27,7 @@ export class LojaWorld extends World {
     this.carrinho = new CarrinhoPage(page);
     this.checkout = new CheckoutPage(page);
     this.confirmacao = new ConfirmacaoPage(page);
+    anotarCampos([this.login, this.produtos, this.carrinho, this.checkout, this.confirmacao], this.campos);
   }
 }
 

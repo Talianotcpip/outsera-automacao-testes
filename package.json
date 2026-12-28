@@ -13,6 +13,8 @@
     "test": "npm run test:api && npm run test:e2e",
     "test:api": "playwright test",
     "test:e2e": "cucumber-js",
+    "ver:login": "node support/ver.ts login",
+    "ver:checkout": "node support/ver.ts checkout",
     "typecheck": "tsc --noEmit",
     "report:api": "playwright show-report reports/api",
     "report:resumo": "node scripts/resumo-ci.ts"

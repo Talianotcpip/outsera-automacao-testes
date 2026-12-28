@@ -45,11 +45,14 @@ jobs:
         run: npm run report:resumo
 
       # Guarda os relatórios mesmo quando algum teste falha.
+      # Sem reports/traces: o trace pode conter senha e token.
       - name: Publicar relatórios
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: relatorios-de-teste
-          path: reports/
+          path: |
+            reports/
+            !reports/traces/**
           retention-days: 90
           if-no-files-found: warn
