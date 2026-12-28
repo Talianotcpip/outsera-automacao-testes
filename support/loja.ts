@@ -6,10 +6,13 @@ import { BASE_URL, PORTA } from './config.ts';
 
 export async function ligarLoja(): Promise<() => Promise<void>> {
   const servidor = await new Promise<Server>((resolve, reject) => {
-    const s = criarApp().listen(PORTA, () => resolve(s));
-    s.on('error', (erro) =>
-      reject(new Error(`Não foi possível ligar a loja na porta ${PORTA}. Ela está em uso (ex.: npm run demo)? ${erro.message}`)),
-    );
+    // O Express 5 chama esta função também quando não consegue abrir a porta, passando o erro.
+    const s = criarApp().listen(PORTA, (erro?: NodeJS.ErrnoException) => {
+      if (!erro) resolve(s);
+      else if (erro.code === 'EADDRINUSE') {
+        reject(new Error(`A loja dos testes não abriu: a porta ${PORTA} já está em uso. Feche o npm run demo e rode os testes de novo.`));
+      } else reject(new Error(`A loja dos testes não abriu na porta ${PORTA}: ${erro.message}`));
+    });
   });
 
   // Confirma que a loja responde antes de liberar os testes.

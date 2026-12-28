@@ -96,7 +96,7 @@ No Linux, se faltar alguma biblioteca do sistema, use `npx playwright install --
 | `npm run report:resumo` | Mostra o resumo dos últimos resultados no terminal |
 | `npm run demo` | Sobe a loja em <http://localhost:3333> para explorar |
 
-Os testes ligam e desligam a loja sozinhos. Se você estiver com o `npm run demo` aberto, feche antes, porque os dois usam a porta 3333.
+Os testes ligam e desligam a loja sozinhos. Se você estiver com o `npm run demo` aberto, feche antes, porque os dois usam a porta 3333. Se esquecer, os testes param e avisam.
 
 Para ver o navegador durante o E2E:
 
