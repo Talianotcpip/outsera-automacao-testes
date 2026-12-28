@@ -8,7 +8,7 @@ export class CarrinhoPage {
   }
 
   titulo = () => this.page.getByRole('heading', { level: 1, name: 'Carrinho' });
-  mensagemVazio = () => this.page.getByText('Seu carrinho está vazio.');
+  mensagemVazio = () => this.page.locator('#carrinho-vazio');
   linhaDoProduto = (nomeProduto: string) => this.page.getByRole('row').filter({ hasText: nomeProduto });
   celulas = (nomeProduto: string) => this.linhaDoProduto(nomeProduto).getByRole('cell');
   total = () => this.page.getByTestId('total-carrinho');

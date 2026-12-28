@@ -12,7 +12,7 @@ Funcionalidade: Login e navegação
     Então devo ver a página de produtos com a saudação "Olá, Ana Teste"
     Quando acesso o carrinho pelo menu
     Então devo estar na página "/carrinho" com o título "Carrinho"
-    E devo ver a mensagem "Seu carrinho está vazio."
+    E devo ver o aviso de carrinho vazio "Seu carrinho está vazio."
 
   Cenário: Login com senha incorreta
     Quando entro com o usuário "ana.teste" e a senha "senha-errada"

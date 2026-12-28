@@ -25,8 +25,9 @@ Then('devo estar na página {string} com o título {string}', async function (th
   await expect(this.page.getByRole('heading', { level: 1, name: titulo })).toBeVisible();
 });
 
-Then('devo ver a mensagem {string}', async function (this: LojaWorld, mensagem: string) {
-  await expect(this.page.getByText(mensagem, { exact: true })).toBeVisible();
+Then('devo ver o aviso de carrinho vazio {string}', async function (this: LojaWorld, mensagem: string) {
+  await expect(this.carrinho.mensagemVazio()).toBeVisible();
+  await expect(this.carrinho.mensagemVazio()).toHaveText(mensagem);
 });
 
 Then('devo ver a mensagem de erro {string}', async function (this: LojaWorld, mensagem: string) {
