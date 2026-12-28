@@ -242,7 +242,7 @@ Execução documentada:
 
 | Item | Valor |
 |---|---|
-| Execução | [52299430638](https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52299430638), commit `935a86b`, em 28/12/2026 |
+| Execução | [52409750155](https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52409750155), commit `cbebcbd`, em 28/12/2026 |
 | Resultado | sucesso em todos os passos |
 | API | 27 testes, 27 passaram |
 | E2E | 8 cenários (63 passos), 8 passaram |

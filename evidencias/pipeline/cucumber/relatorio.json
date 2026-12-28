@@ -12,7 +12,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 41006393
+              "duration": 58555023
             },
             "keyword": "Before",
             "hidden": true
@@ -20,7 +20,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 147711464
+              "duration": 270382488
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -33,7 +33,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 71664379
+              "duration": 72356844
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -46,7 +46,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 54048899
+              "duration": 58137028
             },
             "arguments": [],
             "keyword": "E ",
@@ -59,7 +59,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 2489596
+              "duration": 4695753
             },
             "arguments": [],
             "keyword": "Então ",
@@ -72,7 +72,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 1706484
+              "duration": 3473248
             },
             "arguments": [],
             "keyword": "E ",
@@ -85,7 +85,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 39232317
+              "duration": 30514257
             },
             "keyword": "After",
             "hidden": true,
@@ -110,7 +110,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 28783177
+              "duration": 29520520
             },
             "keyword": "Before",
             "hidden": true
@@ -118,7 +118,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 133349958
+              "duration": 129107854
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -131,7 +131,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 72566950
+              "duration": 73323752
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -144,7 +144,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 32785531
+              "duration": 32260615
             },
             "arguments": [],
             "keyword": "E ",
@@ -157,7 +157,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 58920611
+              "duration": 58455150
             },
             "arguments": [],
             "keyword": "E ",
@@ -170,7 +170,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 64279197
+              "duration": 68974457
             },
             "arguments": [],
             "keyword": "E ",
@@ -183,7 +183,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 43821165
+              "duration": 60074117
             },
             "arguments": [],
             "keyword": "E ",
@@ -196,7 +196,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 32585597
+              "duration": 28879282
             },
             "arguments": [],
             "keyword": "E ",
@@ -209,7 +209,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 46331316
+              "duration": 54919688
             },
             "arguments": [],
             "keyword": "Então ",
@@ -222,7 +222,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 1603250
+              "duration": 2880958
             },
             "arguments": [],
             "keyword": "E ",
@@ -235,7 +235,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 31893143
+              "duration": 36116383
             },
             "keyword": "After",
             "hidden": true,
@@ -260,7 +260,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 23427081
+              "duration": 26604914
             },
             "keyword": "Before",
             "hidden": true
@@ -268,7 +268,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 118546655
+              "duration": 150791458
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -281,7 +281,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 128660114
+              "duration": 151803950
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -294,7 +294,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 34677398
+              "duration": 62297759
             },
             "arguments": [
               {
@@ -318,7 +318,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 30231500
+              "duration": 43485676
             },
             "arguments": [],
             "keyword": "E ",
@@ -331,7 +331,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 29856818
+              "duration": 34031869
             },
             "arguments": [],
             "keyword": "Então ",
@@ -344,7 +344,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 4566882
+              "duration": 8980270
             },
             "arguments": [],
             "keyword": "E ",
@@ -357,7 +357,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 53177602
+              "duration": 64451862
             },
             "keyword": "After",
             "hidden": true,
@@ -382,7 +382,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 22949928
+              "duration": 28718141
             },
             "keyword": "Before",
             "hidden": true
@@ -390,7 +390,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 109694301
+              "duration": 132470047
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -403,7 +403,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 130667361
+              "duration": 169602405
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -416,7 +416,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 37766305
+              "duration": 59085737
             },
             "arguments": [
               {
@@ -446,7 +446,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 25597240
+              "duration": 31001859
             },
             "arguments": [],
             "keyword": "E ",
@@ -459,7 +459,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 29022340
+              "duration": 32536735
             },
             "arguments": [],
             "keyword": "Então ",
@@ -472,7 +472,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 2947839
+              "duration": 5505549
             },
             "arguments": [],
             "keyword": "E ",
@@ -485,7 +485,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 3983350
+              "duration": 8306436
             },
             "arguments": [],
             "keyword": "E ",
@@ -498,7 +498,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 52601329
+              "duration": 58473701
             },
             "keyword": "After",
             "hidden": true,
@@ -534,7 +534,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 27956437
+              "duration": 27531984
             },
             "keyword": "Before",
             "hidden": true
@@ -542,7 +542,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 20575312
+              "duration": 30956435
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -555,7 +555,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 62477613
+              "duration": 64917038
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -568,7 +568,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 42128114
+              "duration": 47391983
             },
             "arguments": [],
             "keyword": "Então ",
@@ -581,7 +581,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 28535523
+              "duration": 44449077
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -594,7 +594,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 16221101
+              "duration": 19815961
             },
             "arguments": [],
             "keyword": "Então ",
@@ -607,12 +607,12 @@
           {
             "result": {
               "status": "passed",
-              "duration": 1702811
+              "duration": 6758212
             },
             "arguments": [],
             "keyword": "E ",
             "line": 15,
-            "name": "devo ver a mensagem \"Seu carrinho está vazio.\"",
+            "name": "devo ver o aviso de carrinho vazio \"Seu carrinho está vazio.\"",
             "match": {
               "location": "steps/login.steps.ts:28"
             }
@@ -620,7 +620,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 24898856
+              "duration": 23803321
             },
             "keyword": "After",
             "hidden": true,
@@ -645,7 +645,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 24616642
+              "duration": 26794394
             },
             "keyword": "Before",
             "hidden": true
@@ -653,7 +653,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 21799738
+              "duration": 30708704
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -666,7 +666,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 55475823
+              "duration": 60703613
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -679,33 +679,33 @@
           {
             "result": {
               "status": "passed",
-              "duration": 26765327
+              "duration": 29490291
             },
             "arguments": [],
             "keyword": "Então ",
             "line": 19,
             "name": "devo ver a mensagem de erro \"Usuário ou senha inválidos.\"",
             "match": {
-              "location": "steps/login.steps.ts:32"
+              "location": "steps/login.steps.ts:33"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 2996174
+              "duration": 6047825
             },
             "arguments": [],
             "keyword": "E ",
             "line": 20,
             "name": "devo continuar na página de login",
             "match": {
-              "location": "steps/login.steps.ts:36"
+              "location": "steps/login.steps.ts:37"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 32716075
+              "duration": 27789144
             },
             "keyword": "After",
             "hidden": true,
@@ -730,7 +730,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 23113472
+              "duration": 25397652
             },
             "keyword": "Before",
             "hidden": true
@@ -738,7 +738,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 19431962
+              "duration": 29509587
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -751,7 +751,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 61080629
+              "duration": 61789449
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -764,33 +764,33 @@
           {
             "result": {
               "status": "passed",
-              "duration": 26569517
+              "duration": 28696029
             },
             "arguments": [],
             "keyword": "Então ",
             "line": 24,
             "name": "devo ver a mensagem de erro \"Usuário ou senha inválidos.\"",
             "match": {
-              "location": "steps/login.steps.ts:32"
+              "location": "steps/login.steps.ts:33"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 3008572
+              "duration": 7102228
             },
             "arguments": [],
             "keyword": "E ",
             "line": 25,
             "name": "devo continuar na página de login",
             "match": {
-              "location": "steps/login.steps.ts:36"
+              "location": "steps/login.steps.ts:37"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 31818669
+              "duration": 26175580
             },
             "keyword": "After",
             "hidden": true,
@@ -815,7 +815,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 22757500
+              "duration": 25571707
             },
             "keyword": "Before",
             "hidden": true
@@ -823,7 +823,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 18662420
+              "duration": 29180767
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -836,7 +836,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 45995143
+              "duration": 63696530
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -849,59 +849,59 @@
           {
             "result": {
               "status": "passed",
-              "duration": 25887087
+              "duration": 28431218
             },
             "arguments": [],
             "keyword": "Então ",
             "line": 29,
             "name": "devo ver a mensagem de erro \"Dados de login incompletos.\"",
             "match": {
-              "location": "steps/login.steps.ts:32"
+              "location": "steps/login.steps.ts:33"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 1363718
+              "duration": 3256161
             },
             "arguments": [],
             "keyword": "E ",
             "line": 30,
             "name": "devo ver a mensagem de erro \"Informe o usuário.\"",
             "match": {
-              "location": "steps/login.steps.ts:32"
+              "location": "steps/login.steps.ts:33"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 1214496
+              "duration": 3511570
             },
             "arguments": [],
             "keyword": "E ",
             "line": 31,
             "name": "devo ver a mensagem de erro \"Informe a senha.\"",
             "match": {
-              "location": "steps/login.steps.ts:32"
+              "location": "steps/login.steps.ts:33"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 3177577
+              "duration": 5241251
             },
             "arguments": [],
             "keyword": "E ",
             "line": 32,
             "name": "devo continuar na página de login",
             "match": {
-              "location": "steps/login.steps.ts:36"
+              "location": "steps/login.steps.ts:37"
             }
           },
           {
             "result": {
               "status": "passed",
-              "duration": 30583416
+              "duration": 38282534
             },
             "keyword": "After",
             "hidden": true,
