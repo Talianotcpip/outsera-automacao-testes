@@ -40,14 +40,17 @@ Projeto da avaliação de automação de testes da Outsera. Contém:
 │   └── hooks.ts                   # Antes/depois: liga a loja, abre/fecha navegador, tira o print
 ├── scripts/
 │   └── resumo-ci.ts               # Resumo em Markdown dos resultados (página da execução no GitHub Actions)
-├── evidencias/                    # Cópia versionada dos relatórios da última execução local
+├── evidencias/                    # Cópia versionada dos relatórios
+│   ├── api/, cucumber/            # Execução local (Windows 11)
+│   └── pipeline/                  # Artifact baixado de uma execução do GitHub Actions
 ├── cucumber.js                    # Configuração do Cucumber (caminhos e relatórios)
 ├── playwright.config.ts           # Configuração dos testes de API (loja e relatório)
 ├── tsconfig.json                  # Configuração do TypeScript (usado só para verificar tipos)
+├── .npmrc                         # engine-strict: o npm ci recusa Node.js menor que 24
 └── package.json / package-lock.json
 ```
 
-Cada execução gera os relatórios em `reports/` (ignorada pelo Git). Uma cópia da execução final fica em `evidencias/`, que é versionada.
+Cada execução gera os relatórios em `reports/` (ignorada pelo Git). Uma cópia fica em `evidencias/`, que é versionada: a execução local na raiz e a do pipeline em `evidencias/pipeline/`.
 
 ## 2. Versões utilizadas
 
@@ -73,6 +76,8 @@ As versões exatas de todas as dependências estão no `package-lock.json`.
 1. Baixe a versão **LTS 24** em <https://nodejs.org> e instale (pode manter as opções padrão).
 2. Feche e abra o VS Code e, no terminal, confira: `node -v` (deve mostrar `v24.x` ou superior) e `npm -v`.
 
+Com Node.js menor que 24, o `npm ci` para logo no início com o erro `EBADENGINE` (configurado em `.npmrc`). Isso é de propósito: o projeto depende do Node.js 24 para executar arquivos `.ts` diretamente.
+
 ### 3.2 Dependências do projeto
 
 No terminal do VS Code (PowerShell), dentro da pasta do projeto:
@@ -81,6 +86,8 @@ No terminal do VS Code (PowerShell), dentro da pasta do projeto:
 npm ci           # instala exatamente as versões do package-lock.json
 npm run setup    # baixa o Chromium usado pelo Playwright
 ```
+
+No Linux, se o Chromium não abrir por falta de bibliotecas do sistema, use `npx playwright install --with-deps chromium` (o mesmo comando do pipeline). No macOS e no Windows, `npm run setup` basta.
 
 ## 4. Comandos
 
@@ -98,13 +105,19 @@ Não é preciso abrir vários terminais: API e E2E ligam a loja da mesma forma, 
 
 Dicas:
 
-- Ver o navegador durante os E2E (PowerShell): `$env:HEADED="1"; npm run test:e2e` (para voltar ao modo oculto: `Remove-Item Env:HEADED`).
-- Usar outra porta: `$env:PORT="4000"; npm test`.
+- Ver o navegador durante os E2E:
+  - PowerShell: `$env:HEADED="1"; npm run test:e2e` (para voltar ao modo oculto: `Remove-Item Env:HEADED`).
+  - Linux/macOS (bash/zsh): `HEADED=1 npm run test:e2e`.
+- Usar outra porta:
+  - PowerShell: `$env:PORT="4000"; npm test`.
+  - Linux/macOS: `PORT=4000 npm test`.
 - Rodar um único arquivo de API: `npx playwright test tests/api/auth.spec.ts`.
 
 ### Onde ficam os relatórios
 
 Para ver um relatório HTML, abra o arquivo no navegador (no VS Code: clique com o botão direito no arquivo → **Reveal in File Explorer** → dê dois cliques).
+
+> **No site do GitHub os relatórios HTML não abrem como página**: ao clicar em `evidencias/.../*.html`, o GitHub mostra só o código-fonte. Para vê-los, clone o repositório ou baixe-o pelo botão **Code → Download ZIP**, extraia e abra o arquivo `.html` no navegador. Os relatórios funcionam offline.
 
 | Relatório | Gerado a cada execução | Cópia versionada (última execução final) |
 |---|---|---|
@@ -113,6 +126,8 @@ Para ver um relatório HTML, abra o arquivo no navegador (no VS Code: clique com
 | API — arquivos de falha | `reports/api-resultados/` (só existe se algo falhar) | — |
 | E2E — HTML do Cucumber (com prints) | `reports/cucumber/relatorio.html` | `evidencias/cucumber/relatorio.html` |
 | E2E — JSON do Cucumber | `reports/cucumber/relatorio.json` | `evidencias/cucumber/relatorio.json` |
+
+Cópia de uma execução do pipeline (artifact baixado do GitHub Actions, ver seção 8): `evidencias/pipeline/api/index.html`, `evidencias/pipeline/api.json`, `evidencias/pipeline/cucumber/relatorio.html` e `evidencias/pipeline/cucumber/relatorio.json`.
 
 Ao fim de **cada cenário** E2E, o hook `After` anexa um print da tela com o **nome do cenário**. Ele serve de evidência da validação final, inclusive das rejeições esperadas (login negado, cartão inválido, endereço incompleto). Em caso de falha, o nome do print começa com `FALHA - `.
 
@@ -219,17 +234,14 @@ Decisões de qualidade:
 
 ### Os testes detectam erros de verdade?
 
-Para provar isso, cada defeito abaixo foi colocado **de propósito** na loja, um de cada vez. Em seguida, API e E2E rodaram e a loja foi restaurada (conferida por checksum).
-
-- Linhas **a** e **e**: repetidas em 28/12/2026, já com os testes de API de pedidos (27 testes de API).
-- Linhas **b**, **c** e **d**: execução de 22/12/2026, quando havia 23 testes de API (antes de `pedidos.spec.ts`). Não foram repetidas.
+Para provar isso, cada defeito abaixo foi colocado **de propósito** na loja, um de cada vez. Em seguida, API (27 testes) e E2E (8 cenários) rodaram e a loja foi restaurada (conferida por checksum). Execução local em 28/12/2026:
 
 | Defeito introduzido | Testes de API | Testes E2E |
 |---|---|---|
 | a) aceitar cartão inválido (Luhn sempre válido) | **1 falhou** (26 passaram): `POST /api/pedidos` › cartão inválido responde 400 | **1 falhou** (7 passaram): Pagamento com cartão inválido é rejeitado |
-| b) permitir DELETE sem token | **2 falharam**: PUT e DELETE com token ausente / inválido | 8 passaram (o E2E não usa DELETE) |
-| c) aceitar preço zero | **1 falhou**: POST rejeita preço zero com 400 | 8 passaram (o E2E não cadastra produtos) |
-| d) calcular errado o total do carrinho (ignorar a quantidade) | 23 passaram (cálculo feito na tela) | **falhou**: Adicionar produto ao carrinho e conferir quantidade e valor |
+| b) permitir DELETE sem token | **2 falharam** (25 passaram): PUT e DELETE com token ausente / inválido | 8 passaram (o E2E não usa DELETE) |
+| c) aceitar preço zero | **1 falhou** (26 passaram): POST rejeita preço zero com 400 | 8 passaram (o E2E não cadastra produtos) |
+| d) calcular errado o total do carrinho na tela (ignorar a quantidade) | 27 passaram (cálculo feito na tela) | **1 falhou** (7 passaram): Adicionar produto ao carrinho e conferir quantidade e valor |
 | e) servidor calcular errado o total do pedido (ignorar a quantidade) | **1 falhou** (26 passaram): `POST /api/pedidos` › compra válida (esperado `219.8`, recebido `169.9`) | **1 falhou** (7 passaram): Finalizar compra com endereço e pagamento válidos (esperado `R$ 429,70`, recebido `R$ 339,80`) |
 
 Os cinco defeitos foram detectados por pelo menos uma das suítes. Com os testes de pedidos, os defeitos a) e e) passaram a ser detectados também pela API, e não só pelo E2E.
@@ -238,7 +250,7 @@ Sobre o defeito e): na primeira versão, a compra completa tinha **1 unidade de 
 
 ## 7. Escopo, opcionais e limitações
 
-**Implementado:** todo o escopo obrigatório de API, E2E, relatórios e configuração de CI descrito acima. O pipeline ainda **não rodou** no GitHub (ver seção 8).
+**Implementado:** todo o escopo obrigatório de API, E2E, relatórios e configuração de CI descrito acima. O pipeline roda no GitHub Actions a cada push, com todos os testes aprovados (ver seção 8).
 
 **Opcionais não implementados:**
 
@@ -264,10 +276,28 @@ Arquivo: `.github/workflows/testes.yml`. Roda a cada **push** e **pull request**
 4. `npm run test:api` — o `globalSetup` liga a loja (`support/loja.ts`) e confere o `/health`.
 5. `npm run test:e2e` — roda **mesmo se a API falhar**; o `BeforeAll` liga a loja pela mesma função.
 6. `npm run report:resumo` — escreve em `$GITHUB_STEP_SUMMARY` uma tabela com total, aprovados, reprovados e duração de API e E2E, mais a lista de falhas (se houver). Ela aparece na página da execução, aba **Summary**. Usa só o Node.js, sem biblioteca extra.
-7. Publica a pasta `reports/` como artifact **relatorios-de-teste**, mesmo com falhas.
+7. Publica a pasta `reports/` como artifact **relatorios-de-teste**, mesmo com falhas. O artifact fica guardado por 90 dias.
 
 Qualquer teste reprovado deixa a execução vermelha (o código de saída é preservado).
 
-**Como consultar:** no GitHub, aba **Actions** → escolha a execução → veja o resumo no topo da página e os logs de cada passo → em **Artifacts**, baixe `relatorios-de-teste`, extraia e abra `api/index.html` e `cucumber/relatorio.html`. (O relatório da API também pode ser aberto com `npx playwright show-report <pasta-extraída>/api`.)
+Os relatórios não guardam autor, commit nem diff do Git (`captureGitInfo` desligado em `playwright.config.ts`), para não expor dados pessoais nos artifacts.
 
-> Os resultados citados neste README e em `evidencias/` foram obtidos **localmente** (Windows 11). O PDF pede também um relatório das execuções **no pipeline**: ele só existirá depois que o projeto for enviado ao GitHub e o workflow rodar.
+**Como consultar:** no GitHub, aba **Actions** → escolha a execução → veja o resumo no topo da página e os logs de cada passo → em **Artifacts**, baixe `relatorios-de-teste`, extraia e abra `api/index.html` e `cucumber/relatorio.html`. (O relatório da API também pode ser aberto com `npx playwright show-report <pasta-extraída>/api`.) O repositório é público, mas o GitHub só permite baixar artifacts para quem estiver **logado** em uma conta GitHub. Sem login, use a cópia em `evidencias/pipeline/`.
+
+### Execução no pipeline
+
+Execução documentada, disparada pelo push do commit que desligou a captura de dados do Git nos relatórios:
+
+| Item | Valor |
+|---|---|
+| Execução | [Actions › run 52299430638](https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52299430638) (evento `push`, commit `935a86b`) |
+| Data | 28/12/2026, 09:55 (horário de Brasília) |
+| Resultado | ✅ sucesso em todos os passos: typecheck, API, E2E, resumo e publicação dos relatórios |
+| Testes de API | 27 testes: 27 passaram, 0 falharam |
+| Testes E2E | 8 cenários (63 passos): 8 passaram, 0 falharam |
+| Relatórios | artifact **relatorios-de-teste**, no fim da página da execução (disponível até 28/03/2027; exige login no GitHub) |
+| Cópia versionada | `evidencias/pipeline/` (o mesmo artifact, baixado e conferido: sem PDF e sem dados pessoais) |
+
+O resumo dessa tabela também aparece no topo da página da execução (aba **Summary**), gerado por `scripts/resumo-ci.ts`.
+
+Depois de 28/03/2027 o GitHub apaga o artifact (retenção de 90 dias), mas a cópia em `evidencias/pipeline/` continua no repositório. A pasta `evidencias/` (raiz) tem também a execução local em Windows 11, com o mesmo resultado: 27 testes de API e 8 cenários E2E aprovados.
