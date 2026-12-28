@@ -51,5 +51,5 @@ jobs:
         with:
           name: relatorios-de-teste
           path: reports/
-          retention-days: 14
+          retention-days: 90
           if-no-files-found: warn
