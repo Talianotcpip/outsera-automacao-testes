@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: 'tests/api',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
+  // Não grava autor, commit nem diff do Git nos relatórios (evita dados pessoais nos artifacts).
+  captureGitInfo: { commit: false, diff: false },
   retries: 0,
   outputDir: 'reports/api-resultados',
   reporter: [
