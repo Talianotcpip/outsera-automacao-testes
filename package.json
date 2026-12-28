@@ -10,12 +10,14 @@
   "scripts": {
     "setup": "playwright install chromium",
     "demo": "node demo/server.ts",
+    "pretest": "node -e \"fs.rmSync('reports/allure-results', { recursive: true, force: true })\"",
     "test": "npm run test:api && npm run test:e2e",
     "test:api": "playwright test",
     "test:e2e": "cucumber-js",
     "ver:login": "node support/ver.ts login",
     "ver:checkout": "node support/ver.ts checkout",
     "typecheck": "tsc --noEmit",
+    "allure": "allure generate --clean --open",
     "report:api": "playwright show-report reports/api",
     "report:resumo": "node scripts/resumo-ci.ts"
   },
@@ -27,6 +29,9 @@
     "@playwright/test": "^1.66.1",
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
+    "allure": "^3.34.1",
+    "allure-cucumberjs": "^3.17.0",
+    "allure-playwright": "^3.17.0",
     "typescript": "^7.1.2"
   }
 }

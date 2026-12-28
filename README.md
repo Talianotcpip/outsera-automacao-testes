@@ -1,5 +1,7 @@
 # Outsera — Automação de Testes (API + E2E)
 
+**[Ver o relatório Allure](https://talianotcpip.github.io/outsera-automacao-testes/)**: abre no navegador, sem instalar nada.
+
 Este é o meu projeto para a avaliação de automação de testes da Outsera. Ele tem:
 
 - testes de API com Playwright, cobrindo GET, POST, PUT e DELETE;
@@ -39,6 +41,7 @@ A loja em `demo/` foi criada só para este desafio. Ela não foi fornecida pela 
 │   └── ver.ts                     # Usado por npm run ver:login e ver:checkout
 ├── scripts/resumo-ci.ts           # Resumo dos resultados
 ├── evidencias/                    # Relatórios salvos: execução local e do pipeline
+├── allurerc.mjs                   # Configuração do relatório Allure
 ├── cucumber.js                    # Configuração do E2E
 └── playwright.config.ts           # Configuração dos testes de API
 ```
@@ -51,6 +54,9 @@ A loja em `demo/` foi criada só para este desafio. Ela não foi fornecida pela 
 | npm | 11.16.0 |
 | @playwright/test | 1.66.1 |
 | @cucumber/cucumber | 13.3.0 |
+| allure | 3.34.1 |
+| allure-playwright | 3.17.0 |
+| allure-cucumberjs | 3.17.0 |
 | express | 5.3.0 |
 | typescript | 7.1.2 |
 | @types/node | 24.19.5 |
@@ -58,16 +64,23 @@ A loja em `demo/` foi criada só para este desafio. Ela não foi fornecida pela 
 
 O Node.js 24 roda os arquivos `.ts` direto, sem etapa de compilação. Com uma versão menor, o `npm ci` para com o erro `EBADENGINE`.
 
+## O que precisa ter na máquina
+
+- [Node.js 24](https://nodejs.org) ou superior;
+- o projeto, clonado com Git ou baixado em ZIP.
+
+O `npm ci` instala as dependências e o `npm run setup` baixa o Chromium. Não precisa de Java, Docker, banco de dados nem conta.
+
 ## Instalação
 
-Instale o [Node.js 24](https://nodejs.org) ou superior. Depois, na pasta do projeto:
+Na pasta do projeto:
 
 ```
 npm ci
 npm run setup
 ```
 
-O `npm run setup` baixa o Chromium. No Linux, se faltar alguma biblioteca do sistema, use `npx playwright install --with-deps chromium`.
+No Linux, se faltar alguma biblioteca do sistema, use `npx playwright install --with-deps chromium`.
 
 ## Como executar
 
@@ -78,6 +91,7 @@ O `npm run setup` baixa o Chromium. No Linux, se faltar alguma biblioteca do sis
 | `npm run test:e2e` | Só os testes E2E |
 | `npm run ver:login` / `npm run ver:checkout` | Roda só aquela feature e grava o replay de cada cenário |
 | `npm run typecheck` | Verifica os tipos |
+| `npm run allure` | Gera e abre o relatório Allure (rode os testes antes) |
 | `npm run report:api` | Abre o relatório da API |
 | `npm run report:resumo` | Mostra o resumo dos últimos resultados no terminal |
 | `npm run demo` | Sobe a loja em <http://localhost:3333> para explorar |
@@ -91,7 +105,9 @@ Para ver o navegador durante o E2E:
 
 ## Relatórios
 
-Os relatórios são gerados a cada execução, na pasta `reports/`:
+O [Allure](https://talianotcpip.github.io/outsera-automacao-testes/) junta API e E2E em um relatório só, com os prints e a ficha da falha como anexos. O link mostra a última execução do pipeline na `main`. Para gerar o seu, rode `npm test` e depois `npm run allure`.
+
+Os outros relatórios são gerados a cada execução, na pasta `reports/`:
 
 | Relatório | Gerado em | Cópia salva |
 |---|---|---|
@@ -217,9 +233,10 @@ O arquivo é `.github/workflows/testes.yml`. A cada push e pull request, ele:
 3. roda os testes de API;
 4. roda os testes E2E, mesmo se a API falhar;
 5. mostra um resumo dos resultados na página da execução;
-6. publica os relatórios no artifact `relatorios-de-teste`, guardado por 90 dias.
+6. gera o Allure, mesmo se algum teste falhar;
+7. publica os relatórios no artifact `relatorios-de-teste`, guardado por 90 dias.
 
-Se algum teste falhar, a execução fica vermelha.
+Na `main`, outro job publica o Allure no GitHub Pages. Se algum teste falhar, o relatório é publicado mesmo assim, mas a execução fica vermelha.
 
 Execução documentada:
 
@@ -241,4 +258,4 @@ Para ver outras execuções, abra a aba Actions do repositório. O GitHub pede l
 - No `npm test`, se a API falhar, o E2E não roda. Nesse caso, use `npm run test:e2e`.
 - O E2E roda só no Chromium.
 - Os testes usam um cartão com validade `12/35`, que precisa ser trocada antes de dezembro de 2035.
-- O `npm audit` aponta 2 alertas moderados no `semver`, que vem com o Cucumber e não chega à loja. Não apliquei a correção sugerida porque ela voltaria o Cucumber para a versão 7.
+- O `npm audit` aponta 3 alertas moderados, todos por causa do `semver` que vem com o Cucumber. Ele não chega à loja e ainda não há correção disponível.

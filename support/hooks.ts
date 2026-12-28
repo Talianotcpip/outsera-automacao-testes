@@ -16,7 +16,7 @@ BeforeAll(async function () {
   browser = await chromium.launch({ headless: process.env.HEADED !== '1' });
 });
 
-Before(async function (this: LojaWorld) {
+Before({ name: 'Abrir o navegador' }, async function (this: LojaWorld) {
   this.context = await browser.newContext({ baseURL: BASE_URL, locale: 'pt-BR' });
   anotarApis(this.context, this.apis);
   await iniciarReplay(this.context);
@@ -30,7 +30,7 @@ BeforeStep(function (this: LojaWorld) {
 
 // Print da tela final de todo cenário, com o nome do cenário: serve de evidência
 // nas validações finais, nas rejeições esperadas e nas falhas. Na falha, anexa também a ficha.
-After(async function (this: LojaWorld, { result, pickle }) {
+After({ name: 'Print e ficha da falha' }, async function (this: LojaWorld, { result, pickle }) {
   const falhou = result?.status === Status.FAILED;
   const url = this.page?.url(); // antes do print, para ser a tela do momento da falha
   try {

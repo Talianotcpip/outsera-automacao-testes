@@ -14,6 +14,7 @@ export default defineConfig({
     ['list'],
     ['html', { outputFolder: 'reports/api', open: 'never' }],
     ['json', { outputFile: 'reports/api.json' }], // lido por scripts/resumo-ci.ts
+    ['allure-playwright', { resultsDir: 'reports/allure-results' }],
   ],
   use: {
     baseURL: BASE_URL,
