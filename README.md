@@ -38,8 +38,11 @@ A loja em `demo/` foi criada só para este desafio. Ela não foi fornecida pela 
 │   ├── hooks.ts                   # Prepara e encerra cada cenário, tira o print
 │   ├── ficha.ts                   # Ficha da falha
 │   ├── replay.ts                  # Replay do cenário (trace do Playwright)
+│   ├── allure-api.ts              # Completa os dados da API no Allure
 │   └── ver.ts                     # Usado por npm run ver:login e ver:checkout
-├── scripts/resumo-ci.ts           # Resumo dos resultados
+├── scripts/
+│   ├── explicar-falhas.ts         # Explica as falhas do Allure em português
+│   └── resumo-ci.ts               # Resumo dos resultados
 ├── evidencias/                    # Relatórios salvos: execução local e do pipeline
 ├── allurerc.mjs                   # Configuração do relatório Allure
 ├── cucumber.js                    # Configuração do E2E

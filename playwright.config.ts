@@ -14,6 +14,7 @@ export default defineConfig({
     ['list'],
     ['html', { outputFolder: 'reports/api', open: 'never' }],
     ['json', { outputFile: 'reports/api.json' }], // lido por scripts/resumo-ci.ts
+    ['./support/allure-api.ts'], // completa os dados do Allure
     ['allure-playwright', { resultsDir: 'reports/allure-results' }],
   ],
   use: {

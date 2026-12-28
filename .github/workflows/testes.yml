@@ -48,10 +48,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run report:resumo
 
-      # Gerado mesmo quando algum teste falha.
+      # Gerado mesmo quando algum teste falha. Antes, as falhas são explicadas em português.
       - name: Gerar o relatório Allure
         if: ${{ !cancelled() }}
-        run: npx allure generate
+        run: |
+          node scripts/explicar-falhas.ts
+          npx allure generate
 
       - name: Preparar o Allure para o GitHub Pages
         if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}

@@ -17,7 +17,7 @@
     "ver:login": "node support/ver.ts login",
     "ver:checkout": "node support/ver.ts checkout",
     "typecheck": "tsc --noEmit",
-    "allure": "allure generate --clean --open",
+    "allure": "node scripts/explicar-falhas.ts && allure generate --clean --open",
     "report:api": "playwright show-report reports/api",
     "report:resumo": "node scripts/resumo-ci.ts"
   },

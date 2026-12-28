@@ -5,7 +5,7 @@ import { stripVTControlCharacters } from 'node:util';
 import type { BrowserContext, Request } from '@playwright/test';
 import { USUARIO_VALIDO } from './config.ts';
 
-const NAO_IDENTIFICADO = 'não identificado';
+export const NAO_IDENTIFICADO = 'não identificado';
 
 export type ChamadaApi = { metodo: string; rota: string; status?: number };
 export type CampoUsado = { pageObject: string; campo: string; locator: string };
@@ -42,15 +42,17 @@ export function anotarCampos(pageObjects: object[], usados: CampoUsado[]): void 
   }
 }
 
-function ocultarSegredos(texto: string): string {
+export function ocultarSegredos(texto: string): string {
   return texto
     .replaceAll(USUARIO_VALIDO.senha, '***')
+    .replace(/((?:senha|password|token)"?\s*[:=]?\s*)"[^"]*"/gi, '$1"***"') // senha "x" ou "token": "x"
+    .replace(/Bearer\s+[^\s"',]+/g, 'Bearer ***')
     .replace(/([?&][^=&\s"]+=)[^&\s"]*/g, '$1***') // valores na query de uma URL
     .replace(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/gi, '***'); // formato do token da loja
 }
 
 // Lê elemento, esperado e recebido da mensagem de erro do Playwright.
-function lerErro(mensagem: string): { elemento?: string; esperado?: string; recebido?: string } {
+export function lerErro(mensagem: string): { elemento?: string; esperado?: string; recebido?: string } {
   const [resumo, log = ''] = stripVTControlCharacters(mensagem).split('Call log:');
   const elemento =
     /^\s*Locator:\s*(.+)$/m.exec(resumo)?.[1] ?? /waiting for ((?:getBy|locator|frameLocator)\w*\(.+)$/m.exec(log)?.[1];

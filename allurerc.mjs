@@ -7,5 +7,5 @@ export default {
   resultsDir: 'reports/allure-results',
   output: 'reports/allure-report',
   host: '127.0.0.1', // npm run allure: só esta máquina acessa
-  plugins: { classic: { options: {} } },
+  plugins: { classic: { options: { reportLanguage: 'pt' } } },
 };
