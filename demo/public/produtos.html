@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Produtos - Loja Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a href="/produtos">Produtos</a>
+    <a id="link-carrinho" href="/carrinho">Carrinho (0)</a>
+    <span id="saudacao" class="direita"></span>
+  </header>
+  <main>
+    <h1>Produtos</h1>
+    <div id="lista-produtos"></div>
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    Loja.exigirLogin();
+    Loja.montarCabecalho();
+
+    async function carregarProdutos() {
+      const { corpo: produtos } = await Loja.api('/api/produtos');
+      const lista = document.getElementById('lista-produtos');
+      for (const produto of produtos) {
+        const cartao = document.createElement('article');
+        cartao.className = 'produto';
+        cartao.setAttribute('aria-label', produto.nome);
+        cartao.innerHTML = '<h2></h2><p></p><button type="button"></button>';
+        cartao.querySelector('h2').textContent = produto.nome;
+        cartao.querySelector('p').textContent = Loja.formatarPreco(produto.preco);
+        const botao = cartao.querySelector('button');
+        botao.textContent = 'Adicionar ao carrinho';
+        botao.setAttribute('aria-label', 'Adicionar ' + produto.nome + ' ao carrinho');
+        botao.addEventListener('click', () => {
+          Loja.adicionarAoCarrinho(produto);
+          Loja.montarCabecalho();
+        });
+        lista.append(cartao);
+      }
+    }
+    carregarProdutos();
+  </script>
+</body>
+</html>

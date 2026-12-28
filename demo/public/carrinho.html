@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Carrinho - Loja Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a href="/produtos">Produtos</a>
+    <a id="link-carrinho" href="/carrinho">Carrinho (0)</a>
+    <span id="saudacao" class="direita"></span>
+  </header>
+  <main>
+    <h1>Carrinho</h1>
+    <p id="carrinho-vazio" hidden>Seu carrinho está vazio.</p>
+    <table id="tabela-carrinho" hidden>
+      <thead>
+        <tr><th>Produto</th><th>Quantidade</th><th>Preço unitário</th><th>Subtotal</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="total" data-testid="total-carrinho"></p>
+    <a id="ir-checkout" href="/checkout" hidden>Finalizar compra</a>
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    Loja.exigirLogin();
+    Loja.montarCabecalho();
+
+    const itens = Loja.carrinho();
+    if (itens.length === 0) {
+      document.getElementById('carrinho-vazio').hidden = false;
+    } else {
+      const corpoTabela = document.querySelector('#tabela-carrinho tbody');
+      let total = 0;
+      for (const item of itens) {
+        const subtotal = item.preco * item.quantidade;
+        total += subtotal;
+        const linha = document.createElement('tr');
+        for (const valor of [item.nome, String(item.quantidade), Loja.formatarPreco(item.preco), Loja.formatarPreco(subtotal)]) {
+          const celula = document.createElement('td');
+          celula.textContent = valor;
+          linha.append(celula);
+        }
+        corpoTabela.append(linha);
+      }
+      document.getElementById('tabela-carrinho').hidden = false;
+      document.getElementById('total').textContent = 'Total: ' + Loja.formatarPreco(total);
+      document.getElementById('ir-checkout').hidden = false;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+name: Testes automatizados
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  api-e-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: true
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.18.0 # mesma versão usada localmente
+          cache: npm
+
+      - name: Instalar dependências pelo package-lock.json
+        run: npm ci
+
+      - name: Instalar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Verificar tipos
+        run: npm run typecheck
+
+      # O globalSetup do Playwright (support/loja.ts) sobe a loja e espera o /health antes dos testes.
+      - name: Testes de API
+        run: npm run test:api
+
+      # Roda mesmo se a API falhar, para termos os dois relatórios.
+      # O hook BeforeAll sobe a loja e confere o /health antes dos cenários.
+      - name: Testes E2E
+        if: ${{ !cancelled() }}
+        run: npm run test:e2e
+
+      # Tabela com o resultado de API e E2E na página da execução (Summary).
+      - name: Resumo dos resultados
+        if: ${{ !cancelled() }}
+        run: npm run report:resumo
+
+      # Guarda os relatórios mesmo quando algum teste falha.
+      - name: Publicar relatórios
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorios-de-teste
+          path: reports/
+          retention-days: 14
+          if-no-files-found: warn

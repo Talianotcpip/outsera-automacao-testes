@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Confirmação - Loja Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a href="/produtos">Produtos</a>
+    <a id="link-carrinho" href="/carrinho">Carrinho (0)</a>
+    <span id="saudacao" class="direita"></span>
+  </header>
+  <main>
+    <h1>Compra confirmada!</h1>
+    <p>Número do pedido: <strong data-testid="numero-pedido"></strong></p>
+    <p>Status do pagamento: <strong data-testid="status-pagamento"></strong></p>
+    <p>Total pago: <strong data-testid="total-pedido"></strong></p>
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    Loja.exigirLogin();
+    Loja.montarCabecalho();
+
+    const pedido = JSON.parse(sessionStorage.getItem('ultimoPedido') ?? 'null');
+    if (!pedido) {
+      window.location.href = '/produtos';
+    } else {
+      document.querySelector('[data-testid="numero-pedido"]').textContent = pedido.numero;
+      document.querySelector('[data-testid="status-pagamento"]').textContent = pedido.status;
+      document.querySelector('[data-testid="total-pedido"]').textContent = Loja.formatarPreco(pedido.total);
+    }
+  </script>
+</body>
+</html>

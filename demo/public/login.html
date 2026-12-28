@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Login - Loja Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <p class="aviso">Loja de demonstração criada para a avaliação. Use somente dados fictícios.</p>
+  <main>
+    <h1>Entrar na Loja Demo</h1>
+    <form id="form-login" novalidate>
+      <label>Usuário <input id="usuario" name="usuario" autocomplete="username"></label>
+      <label>Senha <input id="senha" name="senha" type="password" autocomplete="current-password"></label>
+      <div id="erros" role="alert" hidden></div>
+      <button type="submit">Entrar</button>
+    </form>
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    document.getElementById('form-login').addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const resposta = await Loja.api('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          usuario: document.getElementById('usuario').value,
+          senha: document.getElementById('senha').value,
+        }),
+      });
+      if (!resposta.ok) {
+        Loja.mostrarErros(document.getElementById('erros'), resposta.corpo);
+        return;
+      }
+      Loja.salvarSessao(resposta.corpo.token, resposta.corpo.nome);
+      window.location.href = '/produtos';
+    });
+  </script>
+</body>
+</html>

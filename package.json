@@ -1,0 +1,30 @@
+{
+  "name": "outsera-automacao-testes",
+  "version": "1.0.0",
+  "description": "Avaliação de automação de testes (API com Playwright e E2E com Cucumber.js) contra uma loja de demonstração local.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "playwright install chromium",
+    "demo": "node demo/server.ts",
+    "test": "npm run test:api && npm run test:e2e",
+    "test:api": "playwright test",
+    "test:e2e": "cucumber-js",
+    "typecheck": "tsc --noEmit",
+    "report:api": "playwright show-report reports/api",
+    "report:resumo": "node scripts/resumo-ci.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
