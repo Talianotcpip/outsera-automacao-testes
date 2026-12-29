@@ -12,7 +12,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 190099200
+              "duration": 157551300
             },
             "keyword": "Before",
             "hidden": true
@@ -20,7 +20,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 732342299
+              "duration": 629160898
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -33,7 +33,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 117536199
+              "duration": 102024799
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -46,7 +46,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 105711700
+              "duration": 118161900
             },
             "arguments": [],
             "keyword": "E ",
@@ -59,7 +59,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 8888598
+              "duration": 7777399
             },
             "arguments": [],
             "keyword": "Então ",
@@ -72,7 +72,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 7271300
+              "duration": 6996699
             },
             "arguments": [],
             "keyword": "E ",
@@ -85,7 +85,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 129073199
+              "duration": 109356200
             },
             "keyword": "After",
             "hidden": true,
@@ -110,7 +110,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 82120400
+              "duration": 101456700
             },
             "keyword": "Before",
             "hidden": true
@@ -118,7 +118,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 282472999
+              "duration": 263791699
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -131,7 +131,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 126371199
+              "duration": 98791400
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -144,7 +144,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 47421699
+              "duration": 47015698
             },
             "arguments": [],
             "keyword": "E ",
@@ -157,7 +157,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 119431899
+              "duration": 114072099
             },
             "arguments": [],
             "keyword": "E ",
@@ -170,7 +170,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 126479298
+              "duration": 107313199
             },
             "arguments": [],
             "keyword": "E ",
@@ -183,7 +183,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 204170100
+              "duration": 181988299
             },
             "arguments": [],
             "keyword": "E ",
@@ -196,7 +196,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 64088198
+              "duration": 50695998
             },
             "arguments": [],
             "keyword": "E ",
@@ -209,7 +209,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 79680998
+              "duration": 89432399
             },
             "arguments": [],
             "keyword": "Então ",
@@ -222,7 +222,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 5670399
+              "duration": 6535299
             },
             "arguments": [],
             "keyword": "E ",
@@ -235,7 +235,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 91287499
+              "duration": 92056700
             },
             "keyword": "After",
             "hidden": true,
@@ -260,7 +260,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 209772399
+              "duration": 99428499
             },
             "keyword": "Before",
             "hidden": true
@@ -268,7 +268,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 336133699
+              "duration": 316914500
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -281,7 +281,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 322183800
+              "duration": 497616700
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -294,7 +294,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 221728699
+              "duration": 205189998
             },
             "arguments": [
               {
@@ -318,7 +318,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 68430599
+              "duration": 40386498
             },
             "arguments": [],
             "keyword": "E ",
@@ -331,7 +331,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 19106099
+              "duration": 32625399
             },
             "arguments": [],
             "keyword": "Então ",
@@ -344,7 +344,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 21341800
+              "duration": 21769698
             },
             "arguments": [],
             "keyword": "E ",
@@ -357,7 +357,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 131466900
+              "duration": 160726999
             },
             "keyword": "After",
             "hidden": true,
@@ -382,7 +382,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 89301199
+              "duration": 104480800
             },
             "keyword": "Before",
             "hidden": true
@@ -390,7 +390,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 319861199
+              "duration": 276977599
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -403,7 +403,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 247920300
+              "duration": 245014799
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -416,7 +416,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 203556498
+              "duration": 196493099
             },
             "arguments": [
               {
@@ -446,7 +446,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 51915098
+              "duration": 45674399
             },
             "arguments": [],
             "keyword": "E ",
@@ -459,7 +459,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 25707099
+              "duration": 30421698
             },
             "arguments": [],
             "keyword": "Então ",
@@ -472,7 +472,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 17416798
+              "duration": 15715899
             },
             "arguments": [],
             "keyword": "E ",
@@ -485,7 +485,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 18821198
+              "duration": 17925799
             },
             "arguments": [],
             "keyword": "E ",
@@ -498,7 +498,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 144978500
+              "duration": 157254699
             },
             "keyword": "After",
             "hidden": true,
@@ -534,7 +534,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 95617400
+              "duration": 76879100
             },
             "keyword": "Before",
             "hidden": true
@@ -542,7 +542,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 83502900
+              "duration": 66640599
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -555,7 +555,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 106475900
+              "duration": 92411300
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -568,7 +568,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 124450898
+              "duration": 113887898
             },
             "arguments": [],
             "keyword": "Então ",
@@ -581,7 +581,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 40709500
+              "duration": 78147299
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -594,7 +594,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 42115098
+              "duration": 39633500
             },
             "arguments": [],
             "keyword": "Então ",
@@ -607,7 +607,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 11184198
+              "duration": 13777499
             },
             "arguments": [],
             "keyword": "E ",
@@ -620,7 +620,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 95454700
+              "duration": 78419100
             },
             "keyword": "After",
             "hidden": true,
@@ -645,7 +645,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 86497300
+              "duration": 89865399
             },
             "keyword": "Before",
             "hidden": true
@@ -653,7 +653,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 67097999
+              "duration": 66017000
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -666,7 +666,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 93513398
+              "duration": 111302499
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -679,7 +679,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 22128198
+              "duration": 18279099
             },
             "arguments": [],
             "keyword": "Então ",
@@ -692,7 +692,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 18365699
+              "duration": 15708599
             },
             "arguments": [],
             "keyword": "E ",
@@ -705,7 +705,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 68016099
+              "duration": 120141899
             },
             "keyword": "After",
             "hidden": true,
@@ -730,7 +730,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 87101799
+              "duration": 82790400
             },
             "keyword": "Before",
             "hidden": true
@@ -738,7 +738,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 69699899
+              "duration": 70811299
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -751,7 +751,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 114055499
+              "duration": 96172500
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -764,7 +764,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 22314800
+              "duration": 11968698
             },
             "arguments": [],
             "keyword": "Então ",
@@ -777,7 +777,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 15756799
+              "duration": 17399598
             },
             "arguments": [],
             "keyword": "E ",
@@ -790,7 +790,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 73716099
+              "duration": 88218499
             },
             "keyword": "After",
             "hidden": true,
@@ -815,7 +815,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 85002599
+              "duration": 105233500
             },
             "keyword": "Before",
             "hidden": true
@@ -823,7 +823,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 63971599
+              "duration": 67921699
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -836,7 +836,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 110953598
+              "duration": 105817800
             },
             "arguments": [],
             "keyword": "Quando ",
@@ -849,7 +849,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 25559698
+              "duration": 18141799
             },
             "arguments": [],
             "keyword": "Então ",
@@ -862,7 +862,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 7302898
+              "duration": 8281098
             },
             "arguments": [],
             "keyword": "E ",
@@ -875,7 +875,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 8511500
+              "duration": 8521500
             },
             "arguments": [],
             "keyword": "E ",
@@ -888,7 +888,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 11639099
+              "duration": 11927698
             },
             "arguments": [],
             "keyword": "E ",
@@ -901,7 +901,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 108996000
+              "duration": 85152299
             },
             "keyword": "After",
             "hidden": true,
