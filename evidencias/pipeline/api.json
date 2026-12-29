@@ -18,9 +18,9 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/Talianotcpip/outsera-automacao-testes/commit/adc254a855117bffed81f4bf84e9d62a0ca33ca8",
-        "commitHash": "adc254a855117bffed81f4bf84e9d62a0ca33ca8",
-        "buildHref": "https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52412718912"
+        "commitHref": "https://github.com/Talianotcpip/outsera-automacao-testes/commit/3a30dc5c7b6843e776d27f0cf39d17278484988b",
+        "commitHash": "3a30dc5c7b6843e776d27f0cf39d17278484988b",
+        "buildHref": "https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52425200885"
       },
       "actualWorkers": 2
     },
@@ -32,9 +32,9 @@
         "retries": 0,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Talianotcpip/outsera-automacao-testes/commit/adc254a855117bffed81f4bf84e9d62a0ca33ca8",
-            "commitHash": "adc254a855117bffed81f4bf84e9d62a0ca33ca8",
-            "buildHref": "https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52412718912"
+            "commitHref": "https://github.com/Talianotcpip/outsera-automacao-testes/commit/3a30dc5c7b6843e776d27f0cf39d17278484988b",
+            "commitHash": "3a30dc5c7b6843e776d27f0cf39d17278484988b",
+            "buildHref": "https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52425200885"
           },
           "actualWorkers": 2
         },
@@ -57,9 +57,9 @@
         "retries": 0,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Talianotcpip/outsera-automacao-testes/commit/adc254a855117bffed81f4bf84e9d62a0ca33ca8",
-            "commitHash": "adc254a855117bffed81f4bf84e9d62a0ca33ca8",
-            "buildHref": "https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52412718912"
+            "commitHref": "https://github.com/Talianotcpip/outsera-automacao-testes/commit/3a30dc5c7b6843e776d27f0cf39d17278484988b",
+            "commitHash": "3a30dc5c7b6843e776d27f0cf39d17278484988b",
+            "buildHref": "https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52425200885"
           },
           "actualWorkers": 2
         },
@@ -150,12 +150,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 35,
+                      "duration": 56,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:12.427Z",
+                      "startTime": "2026-12-29T01:27:53.416Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -184,12 +184,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 35,
+                      "duration": 40,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:12.420Z",
+                      "startTime": "2026-12-29T01:27:53.448Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -199,7 +199,7 @@
               ],
               "id": "d748ac400d08b85935ef-d5eb4be234319a7f5140",
               "file": "auth.spec.ts",
-              "line": 18,
+              "line": 20,
               "column": 3
             },
             {
@@ -218,12 +218,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 102,
+                      "duration": 132,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:12.665Z",
+                      "startTime": "2026-12-29T01:27:53.731Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -233,7 +233,143 @@
               ],
               "id": "d748ac400d08b85935ef-15a2b4eeda41ccbc9952",
               "file": "auth.spec.ts",
-              "line": 27,
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "rejeita login sem a senha com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:53.857Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-7bb3610bba5ba5d39ffd",
+              "file": "auth.spec.ts",
+              "line": 45,
+              "column": 5
+            },
+            {
+              "title": "rejeita login sem o usuário com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:53.872Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-adfd94058ea2e05fd0b4",
+              "file": "auth.spec.ts",
+              "line": 45,
+              "column": 5
+            },
+            {
+              "title": "usuário inexistente recebe a mesma mensagem da senha incorreta",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 13,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:53.874Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-39bfdce58015d46c18fb",
+              "file": "auth.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "GET no login responde 405 com header Allow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:53.890Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-28c7da60dd9d004fc5db",
+              "file": "auth.spec.ts",
+              "line": 62,
               "column": 3
             }
           ]
@@ -269,12 +405,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 146,
+                      "duration": 44,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:12.768Z",
+                      "startTime": "2026-12-29T01:27:53.913Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -303,12 +439,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 122,
+                      "duration": 33,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:12.898Z",
+                      "startTime": "2026-12-29T01:27:53.925Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -334,15 +470,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 196,
+                      "duration": 29,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.012Z",
+                      "startTime": "2026-12-29T01:27:53.964Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -353,6 +489,584 @@
               "id": "712f7d7034e540e18df4-f7d77228379c488db27b",
               "file": "pedidos.spec.ts",
               "line": 83,
+              "column": 3
+            },
+            {
+              "title": "cartão vencido responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 30,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:53.969Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-336804486368f33ca8ae",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "CVV vazio responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 31,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:53.999Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-6fd916047023d2d0eed6",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "nome do cartão vazio responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 30,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.008Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-f5ebf408330e2af4e7ef",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "nome do cliente vazio responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 37,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.035Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-50f2ca0a4a1fe653bc5f",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "CEP vazio responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 34,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.056Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-18257e5d60039aa0739e",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "rua vazia responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 39,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.077Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-0d9002c68ac533bb803c",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "número vazio responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.096Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-f911cfd4c8f7aee006a1",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "cidade vazia responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-f23c1548226024f3acc6",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "UF vazia responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 25,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.125Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-f40af76c02dfa2665ffe",
+              "file": "pedidos.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "quantidade zero responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.149Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-d9c41f6d0eac6a93b053",
+              "file": "pedidos.spec.ts",
+              "line": 132,
+              "column": 5
+            },
+            {
+              "title": "quantidade negativa responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 32,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.156Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-cd93b0d765bdd8b3e800",
+              "file": "pedidos.spec.ts",
+              "line": 132,
+              "column": 5
+            },
+            {
+              "title": "quantidade decimal responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 40,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.177Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-1636aabd5192cd1c8a52",
+              "file": "pedidos.spec.ts",
+              "line": 132,
+              "column": 5
+            },
+            {
+              "title": "quantidade 11 responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.195Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-ff2e540bc86f03f5a5f9",
+              "file": "pedidos.spec.ts",
+              "line": 132,
+              "column": 5
+            },
+            {
+              "title": "produto inexistente responde 400 com o motivo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 19,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-88e7024b79d3289d479e",
+              "file": "pedidos.spec.ts",
+              "line": 132,
+              "column": 5
+            },
+            {
+              "title": "aceita 10 unidades, cartão que vence neste mês, ignora preço do cliente e não repete o número",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 26,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.223Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-744a2a8e78c5975cba40",
+              "file": "pedidos.spec.ts",
+              "line": 148,
+              "column": 3
+            },
+            {
+              "title": "token inválido responde 401",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 48,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.245Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-cf3e2d6235984236f978",
+              "file": "pedidos.spec.ts",
+              "line": 170,
+              "column": 3
+            },
+            {
+              "title": "GET em /api/pedidos responde 405 com header Allow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 29,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.267Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "712f7d7034e540e18df4-3c8ebf8f6ffa2e177609",
+              "file": "pedidos.spec.ts",
+              "line": 182,
               "column": 3
             },
             {
@@ -368,15 +1082,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 151,
+                      "duration": 19,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.200Z",
+                      "startTime": "2026-12-29T01:27:54.298Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -386,7 +1100,7 @@
               ],
               "id": "712f7d7034e540e18df4-03120b5b29e35bf2f7b4",
               "file": "pedidos.spec.ts",
-              "line": 97,
+              "line": 191,
               "column": 3
             }
           ]
@@ -419,10 +1133,10 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 286,
+                      "duration": 41,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -430,26 +1144,26 @@
                       "steps": [
                         {
                           "title": "POST cria o produto",
-                          "duration": 23
+                          "duration": 7
                         },
                         {
                           "title": "GET por id retorna o produto criado",
-                          "duration": 205
+                          "duration": 4
                         },
                         {
                           "title": "GET da coleção inclui o produto criado",
-                          "duration": 9
+                          "duration": 5
                         },
                         {
                           "title": "PUT substitui os dados do produto",
-                          "duration": 8
+                          "duration": 7
                         },
                         {
                           "title": "DELETE remove o produto e responde 204 sem corpo",
-                          "duration": 31
+                          "duration": 8
                         }
                       ],
-                      "startTime": "2026-12-28T23:58:13.334Z",
+                      "startTime": "2026-12-29T01:27:54.309Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -460,6 +1174,176 @@
               "id": "6d1b1201c3b297b12455-9f39d53cfae9c726d3fb",
               "file": "produtos-crud.spec.ts",
               "line": 16,
+              "column": 3
+            },
+            {
+              "title": "aceita o limite: nome com 3 letras",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.324Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d1b1201c3b297b12455-8cedf9169042ae68a539",
+              "file": "produtos-crud.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "aceita o limite: nome com 100 letras",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.338Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d1b1201c3b297b12455-4e61d6d6439b02060cf6",
+              "file": "produtos-crud.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "aceita o limite: preço de 1 centavo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.354Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d1b1201c3b297b12455-0b31e1932ff0de4db307",
+              "file": "produtos-crud.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "aceita o limite: estoque zero",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.356Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d1b1201c3b297b12455-7a542ac54d174b3faabc",
+              "file": "produtos-crud.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "campo desconhecido enviado pelo cliente não é gravado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.370Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d1b1201c3b297b12455-f9f304810b896d912fa7",
+              "file": "produtos-crud.spec.ts",
+              "line": 84,
               "column": 3
             },
             {
@@ -478,12 +1362,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 17,
+                      "duration": 14,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.569Z",
+                      "startTime": "2026-12-29T01:27:54.373Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -493,7 +1377,7 @@
               ],
               "id": "6d1b1201c3b297b12455-da83baed6cd48f2c42ef",
               "file": "produtos-crud.spec.ts",
-              "line": 69,
+              "line": 92,
               "column": 3
             }
           ]
@@ -526,15 +1410,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 16,
+                      "duration": 13,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.621Z",
+                      "startTime": "2026-12-29T01:27:54.394Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -544,11 +1428,249 @@
               ],
               "id": "f7c97ebe29b88dbb3329-0596f905d9571e90abb5",
               "file": "produtos-negativos.spec.ts",
-              "line": 22,
+              "line": 24,
+              "column": 5
+            },
+            {
+              "title": "POST rejeita nome com 101 letras com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-8bffcdb513796f530884",
+              "file": "produtos-negativos.spec.ts",
+              "line": 24,
+              "column": 5
+            },
+            {
+              "title": "POST rejeita nome como número com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.413Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-20851b9ccc6b9f53e600",
+              "file": "produtos-negativos.spec.ts",
+              "line": 24,
               "column": 5
             },
             {
               "title": "POST rejeita preço zero com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.421Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-fa87f8ee7d2232da2bf1",
+              "file": "produtos-negativos.spec.ts",
+              "line": 24,
+              "column": 5
+            },
+            {
+              "title": "POST rejeita preço como texto com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.429Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-503007a82a67ea66f060",
+              "file": "produtos-negativos.spec.ts",
+              "line": 24,
+              "column": 5
+            },
+            {
+              "title": "POST rejeita estoque decimal com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.436Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-686d1f0fe9a1c7b8507f",
+              "file": "produtos-negativos.spec.ts",
+              "line": 24,
+              "column": 5
+            },
+            {
+              "title": "POST rejeita estoque negativo com 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.443Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-ea1eda8ad2477811433f",
+              "file": "produtos-negativos.spec.ts",
+              "line": 24,
+              "column": 5
+            },
+            {
+              "title": "PUT rejeita valores inválidos e mantém o produto original",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-588ce84b7a7af631f04a",
+              "file": "produtos-negativos.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "POST rejeita campos obrigatórios ausentes com 400",
               "ok": true,
               "tags": [],
               "tests": [
@@ -568,7 +1690,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.638Z",
+                      "startTime": "2026-12-29T01:27:54.477Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -576,13 +1698,123 @@
                   "status": "expected"
                 }
               ],
-              "id": "f7c97ebe29b88dbb3329-fa87f8ee7d2232da2bf1",
+              "id": "f7c97ebe29b88dbb3329-ebea28593fd9a117791c",
               "file": "produtos-negativos.spec.ts",
-              "line": 22,
-              "column": 5
+              "line": 57,
+              "column": 3
             },
             {
-              "title": "POST rejeita preço como texto com 400",
+              "title": "POST com dados inválidos não cria produto",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 26,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.496Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-67d70137f1d574db2249",
+              "file": "produtos-negativos.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "PUT rejeita dados inválidos e mantém o produto original",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.500Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-338eb3a9072c25ed264e",
+              "file": "produtos-negativos.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "POST com JSON malformado responde 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.526Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-acb00335169255364b31",
+              "file": "produtos-negativos.spec.ts",
+              "line": 97,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "/api/produtos - recurso inexistente",
+          "file": "produtos-negativos.spec.ts",
+          "line": 109,
+          "column": 6,
+          "specs": [
+            {
+              "title": "GET de id inexistente responde 404",
               "ok": true,
               "tags": [],
               "tests": [
@@ -602,253 +1834,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.647Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-503007a82a67ea66f060",
-              "file": "produtos-negativos.spec.ts",
-              "line": 22,
-              "column": 5
-            },
-            {
-              "title": "POST rejeita estoque decimal com 400",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 27,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.655Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-686d1f0fe9a1c7b8507f",
-              "file": "produtos-negativos.spec.ts",
-              "line": 22,
-              "column": 5
-            },
-            {
-              "title": "POST rejeita estoque negativo com 400",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 23,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.678Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-ea1eda8ad2477811433f",
-              "file": "produtos-negativos.spec.ts",
-              "line": 22,
-              "column": 5
-            },
-            {
-              "title": "POST rejeita campos obrigatórios ausentes com 400",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 11,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.693Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-ebea28593fd9a117791c",
-              "file": "produtos-negativos.spec.ts",
-              "line": 31,
-              "column": 3
-            },
-            {
-              "title": "POST com dados inválidos não cria produto",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 22,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.709Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-67d70137f1d574db2249",
-              "file": "produtos-negativos.spec.ts",
-              "line": 41,
-              "column": 3
-            },
-            {
-              "title": "PUT rejeita dados inválidos e mantém o produto original",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 15,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.724Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-338eb3a9072c25ed264e",
-              "file": "produtos-negativos.spec.ts",
-              "line": 49,
-              "column": 3
-            },
-            {
-              "title": "POST com JSON malformado responde 400",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 9,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.734Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-acb00335169255364b31",
-              "file": "produtos-negativos.spec.ts",
-              "line": 68,
-              "column": 3
-            }
-          ]
-        },
-        {
-          "title": "/api/produtos - recurso inexistente",
-          "file": "produtos-negativos.spec.ts",
-          "line": 80,
-          "column": 6,
-          "specs": [
-            {
-              "title": "GET de id inexistente responde 404",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 9,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.787Z",
+                      "startTime": "2026-12-29T01:27:54.531Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -858,7 +1844,7 @@
               ],
               "id": "f7c97ebe29b88dbb3329-41d076a5086663bed7c1",
               "file": "produtos-negativos.spec.ts",
-              "line": 87,
+              "line": 116,
               "column": 3
             },
             {
@@ -874,15 +1860,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 11,
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.789Z",
+                      "startTime": "2026-12-29T01:27:54.541Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -892,7 +1878,7 @@
               ],
               "id": "f7c97ebe29b88dbb3329-a5831b321e1c568d9ba1",
               "file": "produtos-negativos.spec.ts",
-              "line": 95,
+              "line": 124,
               "column": 3
             },
             {
@@ -908,15 +1894,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 27,
+                      "duration": 11,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.801Z",
+                      "startTime": "2026-12-29T01:27:54.545Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -926,7 +1912,7 @@
               ],
               "id": "f7c97ebe29b88dbb3329-642b4c3880d44390e56e",
               "file": "produtos-negativos.spec.ts",
-              "line": 105,
+              "line": 135,
               "column": 3
             }
           ]
@@ -934,7 +1920,7 @@
         {
           "title": "/api/produtos - autenticação",
           "file": "produtos-negativos.spec.ts",
-          "line": 114,
+          "line": 144,
           "column": 6,
           "specs": [
             {
@@ -950,15 +1936,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 13,
+                      "duration": 10,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.817Z",
+                      "startTime": "2026-12-29T01:27:54.554Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -968,7 +1954,7 @@
               ],
               "id": "f7c97ebe29b88dbb3329-cb8b680393309a726fc1",
               "file": "produtos-negativos.spec.ts",
-              "line": 119,
+              "line": 149,
               "column": 5
             },
             {
@@ -984,15 +1970,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 22,
+                      "duration": 25,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.833Z",
+                      "startTime": "2026-12-29T01:27:54.561Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1002,11 +1988,87 @@
               ],
               "id": "f7c97ebe29b88dbb3329-034f8c1972091e8d2788",
               "file": "produtos-negativos.spec.ts",
-              "line": 131,
+              "line": 162,
               "column": 5
             },
             {
               "title": "POST com token inválido responde 401 e não cria produto",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.567Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-c88f8b8a22522799cbcb",
+              "file": "produtos-negativos.spec.ts",
+              "line": 149,
+              "column": 5
+            },
+            {
+              "title": "PUT e DELETE com token inválido respondem 401 e não alteram o produto",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T01:27:54.581Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7c97ebe29b88dbb3329-118e56bdb4dfe86f53b4",
+              "file": "produtos-negativos.spec.ts",
+              "line": 162,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "/api/produtos - método não permitido",
+          "file": "produtos-negativos.spec.ts",
+          "line": 186,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PATCH em /api/produtos/:id responde 405 com header Allow",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1026,7 +2088,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.834Z",
+                      "startTime": "2026-12-29T01:27:54.593Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1034,13 +2096,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "f7c97ebe29b88dbb3329-c88f8b8a22522799cbcb",
+              "id": "f7c97ebe29b88dbb3329-1ffcf0356c872c479ae3",
               "file": "produtos-negativos.spec.ts",
-              "line": 119,
-              "column": 5
+              "line": 187,
+              "column": 3
             },
             {
-              "title": "PUT e DELETE com token inválido respondem 401 e não alteram o produto",
+              "title": "rota inexistente da API responde 404",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1055,12 +2117,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 16,
+                      "duration": 6,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.852Z",
+                      "startTime": "2026-12-29T01:27:54.605Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1068,51 +2130,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "f7c97ebe29b88dbb3329-118e56bdb4dfe86f53b4",
+              "id": "f7c97ebe29b88dbb3329-518ed99b677955158b41",
               "file": "produtos-negativos.spec.ts",
-              "line": 131,
-              "column": 5
-            }
-          ]
-        },
-        {
-          "title": "/api/produtos - método não permitido",
-          "file": "produtos-negativos.spec.ts",
-          "line": 155,
-          "column": 6,
-          "specs": [
-            {
-              "title": "PATCH em /api/produtos/:id responde 405 com header Allow",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 5,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.859Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "f7c97ebe29b88dbb3329-1ffcf0356c872c479ae3",
-              "file": "produtos-negativos.spec.ts",
-              "line": 156,
+              "line": 196,
               "column": 3
             },
             {
@@ -1131,12 +2151,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 5,
+                      "duration": 7,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-28T23:58:13.868Z",
+                      "startTime": "2026-12-29T01:27:54.607Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1146,7 +2166,7 @@
               ],
               "id": "f7c97ebe29b88dbb3329-7d9b01c81c778b91c50a",
               "file": "produtos-negativos.spec.ts",
-              "line": 164,
+              "line": 204,
               "column": 3
             }
           ]
@@ -1156,9 +2176,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-28T23:58:11.887Z",
-    "duration": 2010.0429999999997,
-    "expected": 27,
+    "startTime": "2026-12-29T01:27:52.741Z",
+    "duration": 1896.3489999999997,
+    "expected": 57,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

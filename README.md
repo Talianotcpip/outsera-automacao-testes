@@ -182,23 +182,26 @@ São 57 testes de API e 14 cenários E2E. Um cenário negativo passa quando o si
 | Requisito da avaliação | Onde está |
 |---|---|
 | CRUD positivo | `produtos-crud.spec.ts` › cria, consulta, atualiza e exclui |
+| Limites aceitos | `produtos-crud.spec.ts` › nome com 3 e com 100 letras, preço de 1 centavo, estoque zero |
 | Status, headers e corpo em cada operação | `produtos-crud.spec.ts` e, nos erros, `produtos-negativos.spec.ts` |
-| Dados inválidos | `produtos-negativos.spec.ts` › nome curto, preço zero ou texto, estoque decimal ou negativo, PUT inválido |
+| Dados inválidos | `produtos-negativos.spec.ts` › nome curto, longo ou numérico, preço zero ou texto, estoque decimal ou negativo, PUT inválido |
 | Campos obrigatórios ausentes | `produtos-negativos.spec.ts` e `auth.spec.ts` |
 | Recurso inexistente | `produtos-negativos.spec.ts` › GET, PUT e DELETE de id inexistente (`404`) |
 | Autenticação ausente ou inválida | `produtos-negativos.spec.ts` › POST, PUT e DELETE (`401`) |
 | JSON malformado | `produtos-negativos.spec.ts` › JSON malformado (`400`) |
-| Método não permitido | `produtos-negativos.spec.ts` › PATCH no produto e DELETE na coleção (`405`) |
+| Método não permitido | `produtos-negativos.spec.ts` › PATCH no produto e DELETE na coleção; `auth.spec.ts` e `pedidos.spec.ts` › GET (`405`) |
 | Pedido válido | `pedidos.spec.ts` › compra válida, com o total calculado no servidor |
-| Pedido com cartão inválido ou carrinho vazio | `pedidos.spec.ts` › `400` com o motivo |
-| Pedido sem token | `pedidos.spec.ts` › `401` |
+| Pedido com pagamento, endereço ou itens inválidos | `pedidos.spec.ts` › um campo errado por vez, `400` com o motivo |
+| Pedido com token ausente ou inválido | `pedidos.spec.ts` › `401` |
 | Login válido e navegação | `login.feature` › Login válido e navegação até o carrinho |
 | Senha incorreta | `login.feature` › Login com senha incorreta |
 | Usuário inexistente | `login.feature` › Login com usuário inexistente |
-| Campos em branco | `login.feature` › Login com campos obrigatórios em branco |
+| Campos em branco | `login.feature` › Login com campos obrigatórios em branco e Login sem a senha cobra só a senha |
+| Acesso sem login | `login.feature` › Página interna sem login volta para a tela de login |
 | Produto, quantidade e valor no carrinho | `checkout.feature` › Adicionar produto ao carrinho e conferir quantidade e valor |
 | Endereço, pagamento e confirmação | `checkout.feature` › Finalizar compra com endereço e pagamento válidos |
 | Cartão inválido | `checkout.feature` › Pagamento com cartão inválido é rejeitado |
+| Cartão vencido e CVV incompleto | `checkout.feature` › Pagamento com cartão vencido e CVV incompleto é rejeitado |
 | Endereço incompleto | `checkout.feature` › Endereço de entrega incompleto é rejeitado |
 | Relatórios e prints | `playwright.config.ts`, `cucumber.js` e `support/hooks.ts`; cópia em `evidencias/` |
 | CI/CD | `.github/workflows/testes.yml` |
@@ -211,7 +214,7 @@ Cuidados que os testes seguem:
 
 ## Os testes pegam erros de verdade?
 
-Para conferir, cinco defeitos foram colocados na loja de propósito, um de cada vez, com os 27 testes de API e os 8 cenários E2E rodando em cada caso. Depois, a loja voltou ao original. Resultado de 28/12/2026:
+Para conferir, cinco defeitos foram colocados na loja de propósito, um de cada vez, com os 27 testes de API e os 8 cenários E2E que existiam na época rodando em cada caso. Depois, a loja voltou ao original. Resultado de 28/12/2026:
 
 | Defeito | API | E2E |
 |---|---|---|
@@ -245,10 +248,10 @@ Execução documentada:
 
 | Item | Valor |
 |---|---|
-| Execução | [52412718912](https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52412718912), commit `adc254a`, em 28/12/2026 |
+| Execução | [52425200885](https://github.com/Talianotcpip/outsera-automacao-testes/actions/runs/52425200885), commit `3a30dc5`, em 28/12/2026 |
 | Resultado | sucesso em todos os passos |
-| API | 27 testes, 27 passaram |
-| E2E | 8 cenários (63 passos), 8 passaram |
+| API | 57 testes, 57 passaram |
+| E2E | 14 cenários (112 passos), 14 passaram |
 | Relatórios | `evidencias/pipeline/` |
 
 Para ver outras execuções, abra a aba Actions do repositório. O GitHub pede login para baixar os artifacts.
