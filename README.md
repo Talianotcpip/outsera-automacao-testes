@@ -267,6 +267,12 @@ A pergunta é: a loja aguenta 500 clientes comprando ao mesmo tempo por 5 minuto
 
 O p95 é o tempo que 95 de cada 100 requisições não passaram. O enunciado não define o que é aceitável, então as metas são uma proposta deste projeto.
 
+**O que este resultado prova e o que não prova**
+
+O teste mostra que esta loja de demonstração atendeu 500 usuários simultâneos sem erro e com os totais corretos. Ele não garante o mesmo em produção: a loja não tem banco de dados, o pagamento é simulado, e a loja e o k6 rodaram no mesmo computador, sem rede real. O teste também não procurou o limite da loja.
+
+Para avaliar a capacidade de verdade, o teste precisaria rodar em um ambiente parecido com o de produção, com banco de dados, rede e integrações, com autorização e com metas combinadas com o negócio.
+
 Nenhum gargalo apareceu: a loja usou no máximo 9,7% de um núcleo do processador. A [análise completa](evidencias/carga/analise.md) tem o cenário, o ambiente, as hipóteses de gargalo e os limites do teste.
 
 Se uma meta não é cumprida, o comando termina com erro. Ele também reprova uma meta que não recebeu nenhum dado, porque o k6 a aprovaria sem avisar.
@@ -302,7 +308,6 @@ Para ver outras execuções, abra a aba Actions do repositório. O GitHub pede l
 ## Limitações
 
 - Mobile (opcional): não implementei, e por isso o pipeline não tem essa etapa. Não há um app neste projeto. Se houver, o caminho é um job com Appium e um emulador Android no mesmo workflow.
-- O teste de carga não mede rede, banco de dados nem pagamento real, e não procura o limite da loja.
 - A loja é simples: não tem banco de dados, os tokens não expiram e não há logout.
 - No `npm test`, se a API falhar, o E2E não roda. Nesse caso, use `npm run test:e2e`.
 - O E2E roda só no Chromium.
