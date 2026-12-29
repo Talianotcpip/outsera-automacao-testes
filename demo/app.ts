@@ -242,7 +242,14 @@ export function criarApp() {
 
   const pastaPublica = fileURLToPath(new URL('./public', import.meta.url));
   app.get('/', (_req, res) => res.redirect('/login'));
-  app.use(express.static(pastaPublica, { extensions: ['html'] }));
+  // Sem cache: cada página recebe os arquivos completos (200), e não um 304 sem o tipo do arquivo.
+  app.use(
+    express.static(pastaPublica, {
+      extensions: ['html'],
+      cacheControl: false,
+      setHeaders: (res) => res.setHeader('Cache-Control', 'no-store'),
+    }),
+  );
 
   // Erros de parse do express.json() (JSON malformado) viram 400 com mensagem clara.
   app.use((erro: { type?: string }, _req: Request, res: Response, next: NextFunction) => {
