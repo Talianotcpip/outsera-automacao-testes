@@ -94,6 +94,100 @@ test.describe('POST /api/pedidos', () => {
     });
   });
 
+  // Um campo errado por vez, para saber exatamente qual regra falhou.
+  for (const { caso, endereco = {}, pagamento = {}, detalhe } of [
+    { caso: 'cartão vencido', pagamento: { validade: '01/20' }, detalhe: 'Validade do cartão inválida ou expirada.' },
+    { caso: 'CVV vazio', pagamento: { cvv: '' }, detalhe: 'CVV inválido.' },
+    { caso: 'nome do cartão vazio', pagamento: { nomeCartao: '' }, detalhe: 'Informe o nome impresso no cartão.' },
+    { caso: 'nome do cliente vazio', endereco: { nome: '' }, detalhe: 'Informe o nome completo.' },
+    { caso: 'CEP vazio', endereco: { cep: '' }, detalhe: 'Informe um CEP com 8 dígitos.' },
+    { caso: 'rua vazia', endereco: { rua: '' }, detalhe: 'Informe a rua.' },
+    { caso: 'número vazio', endereco: { numero: '' }, detalhe: 'Informe o número.' },
+    { caso: 'cidade vazia', endereco: { cidade: '' }, detalhe: 'Informe a cidade.' },
+    { caso: 'UF vazia', endereco: { uf: '' }, detalhe: 'Informe a UF com 2 letras.' },
+  ]) {
+    test(`${caso} responde 400 com o motivo`, async ({ request }) => {
+      const resposta = await request.post('/api/pedidos', {
+        data: {
+          itens: [{ produtoId: caneta.id, quantidade: 1 }],
+          endereco: { ...ENDERECO_VALIDO, ...endereco },
+          pagamento: { ...PAGAMENTO_VALIDO, ...pagamento },
+        },
+        headers: autenticado(token),
+      });
+
+      expect(resposta.status()).toBe(400);
+      esperarJson(resposta);
+      expect(await resposta.json()).toEqual({ erro: 'Não foi possível concluir a compra.', detalhes: [detalhe] });
+    });
+  }
+
+  for (const { caso, item } of [
+    { caso: 'quantidade zero', item: { quantidade: 0 } },
+    { caso: 'quantidade negativa', item: { quantidade: -1 } },
+    { caso: 'quantidade decimal', item: { quantidade: 1.5 } },
+    { caso: 'quantidade 11', item: { quantidade: 11 } },
+    { caso: 'produto inexistente', item: { produtoId: 999_999 } },
+  ]) {
+    test(`${caso} responde 400 com o motivo`, async ({ request }) => {
+      const resposta = await request.post('/api/pedidos', {
+        data: {
+          itens: [{ produtoId: caneta.id, quantidade: 1, ...item }],
+          endereco: ENDERECO_VALIDO,
+          pagamento: PAGAMENTO_VALIDO,
+        },
+        headers: autenticado(token),
+      });
+
+      expect(resposta.status()).toBe(400);
+      esperarJson(resposta);
+      expect(await resposta.json()).toEqual({ erro: 'Não foi possível concluir a compra.', detalhes: ['O carrinho contém itens inválidos.'] });
+    });
+  }
+
+  test('aceita 10 unidades, cartão que vence neste mês, ignora preço do cliente e não repete o número', async ({ request }) => {
+    const hoje = new Date();
+    const validade = `${String(hoje.getMonth() + 1).padStart(2, '0')}/${String(hoje.getFullYear()).slice(-2)}`;
+    const comprar = () =>
+      request.post('/api/pedidos', {
+        data: {
+          itens: [{ produtoId: caneta.id, quantidade: 10, preco: 0.01 }],
+          endereco: ENDERECO_VALIDO,
+          pagamento: { ...PAGAMENTO_VALIDO, validade },
+        },
+        headers: autenticado(token),
+      });
+
+    const primeira = await comprar();
+    expect(primeira.status()).toBe(201);
+    const pedido1 = await primeira.json();
+    expect(pedido1.total).toBe(499);
+
+    const pedido2 = await (await comprar()).json();
+    expect(pedido2.numero).not.toBe(pedido1.numero);
+  });
+
+  test('token inválido responde 401', async ({ request }) => {
+    const resposta = await request.post('/api/pedidos', {
+      data: { itens: [{ produtoId: caneta.id, quantidade: 1 }], endereco: ENDERECO_VALIDO, pagamento: PAGAMENTO_VALIDO },
+      headers: { Authorization: 'Bearer token-que-nao-existe' },
+    });
+
+    expect(resposta.status()).toBe(401);
+    expect(resposta.headers()['www-authenticate']).toBe('Bearer');
+    esperarJson(resposta);
+    expect(await resposta.json()).toEqual({ erro: 'Token de autenticação ausente ou inválido.' });
+  });
+
+  test('GET em /api/pedidos responde 405 com header Allow', async ({ request }) => {
+    const resposta = await request.get('/api/pedidos');
+
+    expect(resposta.status()).toBe(405);
+    expect(resposta.headers()['allow']).toBe('POST');
+    esperarJson(resposta);
+    expect(await resposta.json()).toEqual({ erro: 'Método não permitido.' });
+  });
+
   test('sem token responde 401', async ({ request }) => {
     const resposta = await request.post('/api/pedidos', {
       data: {

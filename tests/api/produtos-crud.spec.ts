@@ -66,6 +66,29 @@ test.describe('CRUD de /api/produtos - fluxo positivo', () => {
     });
   });
 
+  for (const { caso, dados } of [
+    { caso: 'nome com 3 letras', dados: { nome: 'Abc' } },
+    { caso: 'nome com 100 letras', dados: { nome: 'x'.repeat(100) } },
+    { caso: 'preço de 1 centavo', dados: { preco: 0.01 } },
+    { caso: 'estoque zero', dados: { estoque: 0 } },
+  ]) {
+    test(`aceita o limite: ${caso}`, async ({ request }) => {
+      const enviado = novoProduto(dados);
+      const produto = await criarProduto(request, token, enviado);
+      criados.push(produto.id);
+
+      expect(produto).toEqual({ id: expect.any(Number), ...enviado });
+    });
+  }
+
+  test('campo desconhecido enviado pelo cliente não é gravado', async ({ request }) => {
+    const enviado = novoProduto();
+    const produto = await criarProduto(request, token, { ...enviado, perfil: 'admin' } as typeof enviado);
+    criados.push(produto.id);
+
+    expect(produto).toEqual({ id: expect.any(Number), ...enviado });
+  });
+
   test('ignora espaços extras no nome ao criar', async ({ request }) => {
     const dados = novoProduto();
     const produto = await criarProduto(request, token, { ...dados, nome: `  ${dados.nome}  ` });

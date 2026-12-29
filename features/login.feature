@@ -13,10 +13,12 @@ Funcionalidade: Login e navegação
     Quando acesso o carrinho pelo menu
     Então devo estar na página "/carrinho" com o título "Carrinho"
     E devo ver o aviso de carrinho vazio "Seu carrinho está vazio."
+    E não devo ver a tabela de produtos nem o link para finalizar a compra
 
   Cenário: Login com senha incorreta
     Quando entro com o usuário "ana.teste" e a senha "senha-errada"
     Então devo ver a mensagem de erro "Usuário ou senha inválidos."
+    E o campo de senha deve esconder o que foi digitado
     E devo continuar na página de login
 
   Cenário: Login com usuário inexistente
@@ -30,3 +32,21 @@ Funcionalidade: Login e navegação
     E devo ver a mensagem de erro "Informe o usuário."
     E devo ver a mensagem de erro "Informe a senha."
     E devo continuar na página de login
+
+  Cenário: Login sem a senha cobra só a senha
+    Quando entro com o usuário "ana.teste" e a senha ""
+    Então devo ver a mensagem de erro "Dados de login incompletos."
+    E devo ver a mensagem de erro "Informe a senha."
+    E a lista de erros do login deve ter 1 item
+    E devo continuar na página de login
+
+  Esquema do Cenário: Página interna sem login volta para a tela de login
+    Quando abro a página "<página>" sem entrar na loja
+    Então devo continuar na página de login
+
+    Exemplos:
+      | página       |
+      | /produtos    |
+      | /carrinho    |
+      | /checkout    |
+      | /confirmacao |

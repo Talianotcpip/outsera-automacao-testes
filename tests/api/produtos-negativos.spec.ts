@@ -12,6 +12,8 @@ test.describe('/api/produtos - dados inválidos', () => {
 
   const casosInvalidos = [
     { caso: 'nome curto', dados: { nome: 'AB', preco: 10, estoque: 1 }, erro: 'O campo "nome" deve ter entre 3 e 100 caracteres.' },
+    { caso: 'nome com 101 letras', dados: { nome: 'x'.repeat(101), preco: 10, estoque: 1 }, erro: 'O campo "nome" deve ter entre 3 e 100 caracteres.' },
+    { caso: 'nome como número', dados: { nome: 12345, preco: 10, estoque: 1 }, erro: 'O campo "nome" deve ter entre 3 e 100 caracteres.' },
     { caso: 'preço zero', dados: { nome: 'Produto X', preco: 0, estoque: 1 }, erro: 'O campo "preco" deve ser um número maior que zero.' },
     { caso: 'preço como texto', dados: { nome: 'Produto X', preco: '10', estoque: 1 }, erro: 'O campo "preco" deve ser um número maior que zero.' },
     { caso: 'estoque decimal', dados: { nome: 'Produto X', preco: 10, estoque: 1.5 }, erro: 'O campo "estoque" deve ser um número inteiro maior ou igual a zero.' },
@@ -28,10 +30,35 @@ test.describe('/api/produtos - dados inválidos', () => {
     });
   }
 
+  test('PUT rejeita valores inválidos e mantém o produto original', async ({ request }) => {
+    const produto = await criarProduto(request, token, novoProduto());
+    try {
+      const resposta = await request.put(`/api/produtos/${produto.id}`, {
+        data: { nome: 'AB', preco: 0, estoque: -1 },
+        headers: autenticado(token),
+      });
+
+      expect(resposta.status()).toBe(400);
+      esperarJson(resposta);
+      expect(await resposta.json()).toEqual({
+        erro: 'Dados inválidos.',
+        detalhes: [
+          'O campo "nome" deve ter entre 3 e 100 caracteres.',
+          'O campo "preco" deve ser um número maior que zero.',
+          'O campo "estoque" deve ser um número inteiro maior ou igual a zero.',
+        ],
+      });
+      expect(await (await request.get(`/api/produtos/${produto.id}`)).json()).toEqual(produto);
+    } finally {
+      await excluirSeExistir(request, token, produto.id);
+    }
+  });
+
   test('POST rejeita campos obrigatórios ausentes com 400', async ({ request }) => {
     const resposta = await request.post('/api/produtos', { data: {}, headers: autenticado(token) });
 
     expect(resposta.status()).toBe(400);
+    esperarJson(resposta);
     expect(await resposta.json()).toEqual({
       erro: 'Dados inválidos.',
       detalhes: ['O campo "nome" é obrigatório.', 'O campo "preco" é obrigatório.', 'O campo "estoque" é obrigatório.'],
@@ -40,7 +67,8 @@ test.describe('/api/produtos - dados inválidos', () => {
 
   test('POST com dados inválidos não cria produto', async ({ request }) => {
     const nome = novoProduto().nome;
-    await request.post('/api/produtos', { data: { nome, preco: -5, estoque: 1 }, headers: autenticado(token) });
+    const resposta = await request.post('/api/produtos', { data: { nome, preco: -5, estoque: 1 }, headers: autenticado(token) });
+    expect(resposta.status()).toBe(400);
 
     const lista: { nome: string }[] = await (await request.get('/api/produtos')).json();
     expect(lista.map((p) => p.nome)).not.toContain(nome);
@@ -55,6 +83,7 @@ test.describe('/api/produtos - dados inválidos', () => {
       });
 
       expect(resposta.status()).toBe(400);
+      esperarJson(resposta);
       expect(await resposta.json()).toEqual({
         erro: 'Dados inválidos.',
         detalhes: ['O campo "preco" é obrigatório.', 'O campo "estoque" é obrigatório.'],
@@ -99,6 +128,7 @@ test.describe('/api/produtos - recurso inexistente', () => {
     });
 
     expect(resposta.status()).toBe(404);
+    esperarJson(resposta);
     expect(await resposta.json()).toEqual({ erro: 'Produto não encontrado.' });
   });
 
@@ -122,6 +152,7 @@ test.describe('/api/produtos - autenticação', () => {
 
       expect(resposta.status()).toBe(401);
       expect(resposta.headers()['www-authenticate']).toBe('Bearer');
+      esperarJson(resposta);
       expect(await resposta.json()).toEqual({ erro: 'Token de autenticação ausente ou inválido.' });
 
       const lista: { nome: string }[] = await (await request.get('/api/produtos')).json();
@@ -158,7 +189,16 @@ test.describe('/api/produtos - método não permitido', () => {
 
     expect(resposta.status()).toBe(405);
     expect(resposta.headers()['allow']).toBe('GET, PUT, DELETE');
+    esperarJson(resposta);
     expect(await resposta.json()).toEqual({ erro: 'Método não permitido.' });
+  });
+
+  test('rota inexistente da API responde 404', async ({ request }) => {
+    const resposta = await request.get('/api/nao-existe');
+
+    expect(resposta.status()).toBe(404);
+    esperarJson(resposta);
+    expect(await resposta.json()).toEqual({ erro: 'Rota não encontrada.' });
   });
 
   test('DELETE na coleção /api/produtos responde 405 com header Allow', async ({ request }) => {
@@ -166,6 +206,7 @@ test.describe('/api/produtos - método não permitido', () => {
 
     expect(resposta.status()).toBe(405);
     expect(resposta.headers()['allow']).toBe('GET, POST');
+    esperarJson(resposta);
     expect(await resposta.json()).toEqual({ erro: 'Método não permitido.' });
   });
 });

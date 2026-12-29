@@ -37,7 +37,13 @@ Then(
   },
 );
 
+Then('o produto {string} deve aparecer na lista com o preço {string}', async function (this: LojaWorld, produto: string, preco: string) {
+  await expect(this.produtos.nomeNaLista(produto)).toHaveText(produto);
+  await expect(this.produtos.precoNaLista(produto)).toHaveText(preco);
+});
+
 Then('o total do carrinho deve ser {string}', async function (this: LojaWorld, total: string) {
+  await expect(this.carrinho.total()).toBeVisible();
   await expect(this.carrinho.total()).toHaveText(`Total: ${total}`);
 });
 
@@ -60,7 +66,9 @@ When('preencho o checkout com dados válidos, exceto:', async function (this: Lo
 });
 
 When('confirmo o pagamento', async function (this: LojaWorld) {
+  const envio = this.page.waitForRequest((r) => r.method() === 'POST' && r.url().endsWith('/api/pedidos'));
   await this.checkout.confirmarPagamento();
+  this.pedidoEnviado = (await envio).postDataJSON();
 });
 
 Then(
@@ -68,11 +76,21 @@ Then(
   async function (this: LojaWorld, status: string, total: string) {
     await expect(this.page).toHaveURL(/\/confirmacao$/);
     await expect(this.confirmacao.titulo()).toBeVisible();
+    await expect(this.confirmacao.numeroPedido()).toBeVisible();
     await expect(this.confirmacao.numeroPedido()).toHaveText(/^PED-\d{6}$/);
+    await expect(this.confirmacao.statusPagamento()).toBeVisible();
     await expect(this.confirmacao.statusPagamento()).toHaveText(status);
+    await expect(this.confirmacao.totalPedido()).toBeVisible();
     await expect(this.confirmacao.totalPedido()).toHaveText(total);
   },
 );
+
+Then('o pedido enviado deve ter o endereço e o cartão preenchidos', function (this: LojaWorld) {
+  expect(this.pedidoEnviado).toMatchObject({
+    endereco: { nome: 'Ana Teste', cep: '01001-000', rua: 'Praça da Sé', numero: '100', cidade: 'São Paulo', uf: 'SP' },
+    pagamento: { nomeCartao: 'ANA TESTE', numeroCartao: '4111 1111 1111 1111', validade: '12/35', cvv: '123' },
+  });
+});
 
 Then('o carrinho deve ficar vazio', async function (this: LojaWorld) {
   await expect(this.produtos.linkCarrinho()).toHaveText('Carrinho (0)');
@@ -83,9 +101,15 @@ Then('devo ver o erro de checkout {string}', async function (this: LojaWorld, me
   await expect(this.checkout.mensagemErro().getByRole('listitem').filter({ hasText: mensagem })).toBeVisible();
 });
 
+Then('a lista de erros deve ter {int} item/itens', async function (this: LojaWorld, quantidade: number) {
+  await expect(this.checkout.mensagemErro().getByRole('listitem')).toHaveCount(quantidade);
+});
+
 Then('a compra não deve ser concluída', async function (this: LojaWorld) {
   await expect(this.page).toHaveURL(/\/checkout$/);
   await expect(this.confirmacao.titulo()).toHaveCount(0);
-  // O item continua no carrinho, prova de que o pedido não foi fechado.
+  // Abre o carrinho de novo: o contador do checkout não se atualiza sozinho.
+  await this.produtos.abrirCarrinho();
+  await expect(this.carrinho.titulo()).toBeVisible();
   await expect(this.produtos.linkCarrinho()).toHaveText('Carrinho (1)');
 });

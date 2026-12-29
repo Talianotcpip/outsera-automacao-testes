@@ -7,7 +7,7 @@ export class CheckoutPage {
     this.page = page;
   }
 
-  titulo = () => this.page.getByRole('heading', { level: 1, name: 'Checkout' });
+  titulo = () => this.page.getByRole('heading', { level: 1, name: 'Checkout', exact: true });
   mensagemErro = () => this.page.getByRole('alert');
 
   // Recebe pares "rótulo do campo" -> "valor", como na tabela do .feature.

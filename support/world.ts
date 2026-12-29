@@ -16,6 +16,8 @@ export class LojaWorld extends World {
   carrinho!: CarrinhoPage;
   checkout!: CheckoutPage;
   confirmacao!: ConfirmacaoPage;
+  // Corpo do último POST /api/pedidos enviado pela tela.
+  pedidoEnviado: unknown;
   // Anotações usadas só na ficha da falha.
   apis: ChamadaApi[] = [];
   campos: CampoUsado[] = [];

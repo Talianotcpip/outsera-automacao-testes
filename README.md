@@ -177,7 +177,7 @@ Um método não permitido responde `405`. As regras de validação e as mensagen
 
 ## Requisitos e testes
 
-São 27 testes de API e 8 cenários E2E. Um cenário negativo passa quando o sistema rejeita a entrada inválida.
+São 57 testes de API e 14 cenários E2E. Um cenário negativo passa quando o sistema rejeita a entrada inválida.
 
 | Requisito da avaliação | Onde está |
 |---|---|
