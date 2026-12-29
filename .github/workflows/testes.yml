@@ -3,6 +3,7 @@ name: Testes automatizados
 on:
   push:
   pull_request:
+  workflow_dispatch: # botão "Run workflow" na aba Actions
 
 # Só leitura. O job do Pages recebe a permissão de escrita dele.
 permissions:

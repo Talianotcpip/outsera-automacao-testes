@@ -129,7 +129,9 @@ function montarResumo({ metrics }: ResumoK6): string {
   const pico = (campo: keyof Amostra) => Math.max(0, ...amostras.map((a) => a[campo]));
 
   return [
-    `## Teste de carga: ${USUARIOS} usuário(s) por ${DURACAO}`,
+    USUARIOS === '1'
+      ? `## Fumaça: 1 usuário por ${DURACAO} (só confere se o teste funciona)`
+      : `## Teste de carga: ${USUARIOS} usuário(s) por ${DURACAO}`,
     '',
     `Pico de ${n(metrics.vus?.values.max, 0)} usuário(s) ativo(s), ${n(metrics.http_reqs?.values.count, 0)} requisições (${n(metrics.http_reqs?.values.rate)} por segundo).`,
     '',

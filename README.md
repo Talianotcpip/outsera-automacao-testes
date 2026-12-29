@@ -279,7 +279,7 @@ Se uma meta não é cumprida, o comando termina com erro. Ele também reprova um
 
 ## Pipeline
 
-O arquivo é `.github/workflows/testes.yml`. A cada push e pull request, ele:
+O arquivo é `.github/workflows/testes.yml`. Ele roda a cada push e pull request, e também pelo botão "Run workflow", na aba Actions. O botão não publica o Allure. Em cada execução, ele:
 
 1. instala o Node.js, as dependências e o Chromium;
 2. verifica os tipos;
