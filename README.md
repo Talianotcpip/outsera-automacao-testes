@@ -1,4 +1,4 @@
-# Outsera — Automação de Testes (API + E2E)
+# Outsera — Automação de Testes (API, E2E e carga)
 
 **[Ver o relatório Allure](https://talianotcpip.github.io/outsera-automacao-testes/)**: abre no navegador, sem instalar nada.
 
@@ -6,6 +6,7 @@ Este é o meu projeto para a avaliação de automação de testes da Outsera. El
 
 - testes de API com Playwright, cobrindo GET, POST, PUT e DELETE;
 - testes E2E com Cucumber.js (Gherkin em português) e Playwright, usando Page Objects;
+- teste de carga com k6, de 500 usuários por 5 minutos;
 - uma loja de demonstração local, que é o sistema testado;
 - um pipeline no GitHub Actions que roda os testes a cada push e guarda os relatórios.
 
@@ -17,7 +18,9 @@ A loja em `demo/` foi criada só para este desafio. Ela não foi fornecida pela 
 
 ```
 .
-├── .github/workflows/testes.yml   # Pipeline
+├── .github/workflows/
+│   ├── testes.yml                 # Pipeline: API e E2E
+│   └── carga.yml                  # Teste de carga
 ├── demo/                          # Loja de demonstração
 │   ├── app.ts                     # API e regras de validação
 │   ├── server.ts                  # Sobe a loja (npm run demo)
@@ -31,8 +34,12 @@ A loja em `demo/` foi criada só para este desafio. Ela não foi fornecida pela 
 ├── features/                      # Cenários em Gherkin: login e checkout
 ├── steps/                         # Implementação dos passos
 ├── pages/                         # Page Objects
+├── carga/
+│   ├── carga.js                   # Script do k6
+│   └── executar.ts                # Sobe a loja, roda o k6 e mede o servidor
 ├── support/
-│   ├── config.ts                  # Endereço da loja e dados fictícios
+│   ├── config.ts                  # Endereço da loja
+│   ├── dados.ts                   # Dados fictícios de API, E2E e carga
 │   ├── loja.ts                    # Liga e desliga a loja nos testes
 │   ├── world.ts                   # Navegador e páginas de cada cenário
 │   ├── hooks.ts                   # Prepara e encerra cada cenário, tira o print
@@ -64,6 +71,7 @@ A loja em `demo/` foi criada só para este desafio. Ela não foi fornecida pela 
 | typescript | 7.1.2 |
 | @types/node | 24.19.5 |
 | @types/express | 5.0.6 |
+| k6 (só para a carga) | 2.4.0 |
 
 O Node.js 24 roda os arquivos `.ts` direto, sem etapa de compilação. Com uma versão menor, o `npm ci` para com o erro `EBADENGINE`.
 
@@ -73,6 +81,8 @@ O Node.js 24 roda os arquivos `.ts` direto, sem etapa de compilação. Com uma v
 - o projeto, clonado com Git ou baixado em ZIP.
 
 O `npm ci` instala as dependências e o `npm run setup` baixa o Chromium. Não precisa de Java, Docker, banco de dados nem conta.
+
+Só para o teste de carga, que é opcional, instale também o [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/). Ele não vem no `npm ci`.
 
 ## Instalação
 
@@ -93,6 +103,7 @@ No Linux, se faltar alguma biblioteca do sistema, use `npx playwright install --
 | `npm run test:api` | Só os testes de API |
 | `npm run test:e2e` | Só os testes E2E |
 | `npm run ver:login` / `npm run ver:checkout` | Roda só aquela feature e grava o replay de cada cenário |
+| `npm run test:carga` | Teste de carga: 500 usuários por 5 minutos |
 | `npm run typecheck` | Verifica os tipos |
 | `npm run allure` | Gera e abre o relatório Allure (rode os testes antes) |
 | `npm run report:api` | Abre o relatório da API |
@@ -106,6 +117,15 @@ Para ver o navegador durante o E2E:
 - PowerShell: `$env:HEADED="1"; npm run test:e2e` (para desfazer: `Remove-Item Env:HEADED`)
 - Linux/macOS: `HEADED=1 npm run test:e2e`
 
+### Carga
+
+O comando sobe a loja, roda o k6 e grava tudo em `reports/carga/`. Para uma execução curta, mude `VUS` (usuários), `DURACAO` e `SUBIDA`:
+
+- PowerShell: `$env:VUS="1"; $env:DURACAO="15s"; $env:SUBIDA="1s"; npm run test:carga`
+- Linux/macOS: `VUS=1 DURACAO=15s SUBIDA=1s npm run test:carga`
+
+Se o k6 não estiver no PATH, informe o caminho do executável em `K6_BIN`.
+
 ## Relatórios
 
 O [Allure](https://talianotcpip.github.io/outsera-automacao-testes/) junta API e E2E em um relatório só, com os prints e a ficha da falha como anexos. O link mostra a última execução do pipeline na `main`. Para gerar o seu, rode `npm test` e depois `npm run allure`.
@@ -118,6 +138,8 @@ Os outros relatórios são gerados a cada execução, na pasta `reports/`:
 | API (JSON) | `reports/api.json` | `evidencias/pipeline/api.json` |
 | E2E (HTML) | `reports/cucumber/relatorio.html` | `evidencias/cucumber/relatorio.html` |
 | E2E (JSON) | `reports/cucumber/relatorio.json` | `evidencias/cucumber/relatorio.json` |
+| Carga (HTML) | `reports/carga/relatorio.html` | `evidencias/carga/rodada-1/` e `rodada-2/` |
+| Carga (JSON) | `reports/carga/k6.json` | `evidencias/carga/rodada-1/` e `rodada-2/` |
 
 Os relatórios da execução no pipeline estão em `evidencias/pipeline/`.
 
@@ -205,6 +227,7 @@ São 57 testes de API e 14 cenários E2E. Um cenário negativo passa quando o si
 | Endereço incompleto | `checkout.feature` › Endereço de entrega incompleto é rejeitado |
 | Relatórios e prints | `playwright.config.ts`, `cucumber.js` e `support/hooks.ts`; cópia em `evidencias/` |
 | CI/CD | `.github/workflows/testes.yml` |
+| Carga (opcional) | `carga/carga.js`, com a análise em `evidencias/carga/analise.md` |
 
 Cuidados que os testes seguem:
 
@@ -230,6 +253,24 @@ O defeito e) mudou um teste. Na primeira versão, a compra completa tinha 1 unid
 
 Ao quebrar um cenário para estudar, percebi que a falha do aviso de carrinho vazio só dizia que o texto não foi encontrado. O passo passou a ler o próprio aviso, e agora a falha mostra o esperado e o recebido.
 
+## Teste de carga
+
+A pergunta é: a loja aguenta 500 clientes comprando ao mesmo tempo por 5 minutos? **Aguentou, nas duas rodadas**, feitas em 29/12/2026. A loja e o k6 rodaram no mesmo computador.
+
+| Medida | Meta | Rodada 1 | Rodada 2 |
+|---|---|---|---|
+| Requisições com falha | menos de 1% | 0% de 83.290 | 0% de 82.993 |
+| Compras com total errado | nenhuma | 0 de 27.763 | 0 de 27.664 |
+| Listar produtos, p95 | até 500 ms | 1,8 ms | 1,8 ms |
+| Ver um produto, p95 | até 500 ms | 1,8 ms | 1,8 ms |
+| Comprar, p95 | até 800 ms | 2,2 ms | 2,2 ms |
+
+O p95 é o tempo que 95 de cada 100 requisições não passaram. O enunciado não define o que é aceitável, então as metas são uma proposta deste projeto.
+
+Nenhum gargalo apareceu: a loja usou no máximo 9,7% de um núcleo do processador. A [análise completa](evidencias/carga/analise.md) tem o cenário, o ambiente, as hipóteses de gargalo e os limites do teste.
+
+Se uma meta não é cumprida, o comando termina com erro. Ele também reprova uma meta que não recebeu nenhum dado, porque o k6 a aprovaria sem avisar.
+
 ## Pipeline
 
 O arquivo é `.github/workflows/testes.yml`. A cada push e pull request, ele:
@@ -243,6 +284,8 @@ O arquivo é `.github/workflows/testes.yml`. A cada push e pull request, ele:
 7. publica os relatórios no artifact `relatorios-de-teste`, guardado por 90 dias.
 
 Na `main`, outro job publica o Allure no GitHub Pages. Se algum teste falhar, o relatório é publicado mesmo assim, mas a execução fica vermelha.
+
+O teste de carga fica em outro arquivo, `.github/workflows/carga.yml`. A carga completa só roda pelo botão "Run workflow", na aba Actions, porque é lenta. No push que muda a carga ou a API da loja, roda uma fumaça com 1 usuário.
 
 Execução documentada:
 
@@ -258,8 +301,8 @@ Para ver outras execuções, abra a aba Actions do repositório. O GitHub pede l
 
 ## Limitações
 
-- Carga (opcional): não implementei o teste com k6, de 500 usuários por 5 minutos.
 - Mobile (opcional): não implementei, e por isso o pipeline não tem essa etapa. Não há um app neste projeto. Se houver, o caminho é um job com Appium e um emulador Android no mesmo workflow.
+- O teste de carga não mede rede, banco de dados nem pagamento real, e não procura o limite da loja.
 - A loja é simples: não tem banco de dados, os tokens não expiram e não há logout.
 - No `npm test`, se a API falhar, o E2E não roda. Nesse caso, use `npm run test:e2e`.
 - O E2E roda só no Chromium.

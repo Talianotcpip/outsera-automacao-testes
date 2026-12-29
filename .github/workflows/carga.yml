@@ -1,0 +1,59 @@
+name: Teste de carga
+
+# A carga completa só roda pelo botão "Run workflow", na aba Actions: é lenta, e a máquina
+# compartilhada varia. No push que muda a carga ou a API da loja, roda só a fumaça.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - carga/**
+      - demo/app.ts
+      - .github/workflows/carga.yml
+
+permissions:
+  contents: read
+
+concurrency: carga-${{ github.ref }}
+
+jobs:
+  carga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.18.0
+          cache: npm
+
+      - name: Instalar dependências pelo package-lock.json
+        run: npm ci
+
+      - name: Instalar o k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: 2.4.0
+
+      - name: Fumaça, com 1 usuário
+        run: npm run test:carga
+        env:
+          VUS: 1
+          DURACAO: 15s
+          SUBIDA: 1s
+
+      # O resumo aparece na página da execução. Reprova se algum limite for ultrapassado.
+      - name: Carga com 500 usuários por 5 minutos
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: npm run test:carga
+
+      - name: Publicar o relatório de carga
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-de-carga
+          path: reports/carga/
+          retention-days: 90
+          if-no-files-found: warn

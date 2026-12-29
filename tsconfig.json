@@ -11,5 +11,5 @@
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["demo/**/*.ts", "tests/**/*.ts", "steps/**/*.ts", "pages/**/*.ts", "support/**/*.ts", "scripts/**/*.ts", "playwright.config.ts"]
+  "include": ["demo/**/*.ts", "tests/**/*.ts", "steps/**/*.ts", "pages/**/*.ts", "support/**/*.ts", "scripts/**/*.ts", "carga/**/*.ts", "playwright.config.ts"]
 }

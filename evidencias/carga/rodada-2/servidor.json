@@ -1,0 +1,513 @@
+[
+  {
+    "segundo": 5,
+    "cpuLoja": 3.1,
+    "cpuMaquina": 8.9,
+    "memoriaMb": 78.1,
+    "atrasoP99Ms": 24.7
+  },
+  {
+    "segundo": 10,
+    "cpuLoja": 4.7,
+    "cpuMaquina": 10.4,
+    "memoriaMb": 75,
+    "atrasoP99Ms": 25
+  },
+  {
+    "segundo": 15,
+    "cpuLoja": 5.9,
+    "cpuMaquina": 6.8,
+    "memoriaMb": 76.4,
+    "atrasoP99Ms": 24.8
+  },
+  {
+    "segundo": 20,
+    "cpuLoja": 5,
+    "cpuMaquina": 7.7,
+    "memoriaMb": 79.5,
+    "atrasoP99Ms": 22.4
+  },
+  {
+    "segundo": 25,
+    "cpuLoja": 6.2,
+    "cpuMaquina": 8.2,
+    "memoriaMb": 81.7,
+    "atrasoP99Ms": 21.7
+  },
+  {
+    "segundo": 30,
+    "cpuLoja": 4.7,
+    "cpuMaquina": 13.2,
+    "memoriaMb": 85.3,
+    "atrasoP99Ms": 22.6
+  },
+  {
+    "segundo": 35,
+    "cpuLoja": 6.2,
+    "cpuMaquina": 6.7,
+    "memoriaMb": 86.8,
+    "atrasoP99Ms": 21.4
+  },
+  {
+    "segundo": 40,
+    "cpuLoja": 4.1,
+    "cpuMaquina": 12.4,
+    "memoriaMb": 87.1,
+    "atrasoP99Ms": 21.1
+  },
+  {
+    "segundo": 45,
+    "cpuLoja": 4.1,
+    "cpuMaquina": 13.3,
+    "memoriaMb": 87.8,
+    "atrasoP99Ms": 22.5
+  },
+  {
+    "segundo": 50,
+    "cpuLoja": 6.6,
+    "cpuMaquina": 11.3,
+    "memoriaMb": 87.3,
+    "atrasoP99Ms": 22.6
+  },
+  {
+    "segundo": 55,
+    "cpuLoja": 7.8,
+    "cpuMaquina": 10.6,
+    "memoriaMb": 86.9,
+    "atrasoP99Ms": 21.5
+  },
+  {
+    "segundo": 60,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 6.3,
+    "memoriaMb": 88.1,
+    "atrasoP99Ms": 20.8
+  },
+  {
+    "segundo": 65,
+    "cpuLoja": 3.1,
+    "cpuMaquina": 7.1,
+    "memoriaMb": 88.3,
+    "atrasoP99Ms": 21.6
+  },
+  {
+    "segundo": 70,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 6.5,
+    "memoriaMb": 94.7,
+    "atrasoP99Ms": 23
+  },
+  {
+    "segundo": 75,
+    "cpuLoja": 3.1,
+    "cpuMaquina": 5.6,
+    "memoriaMb": 94.9,
+    "atrasoP99Ms": 22.1
+  },
+  {
+    "segundo": 80,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 4.6,
+    "memoriaMb": 94.9,
+    "atrasoP99Ms": 21.3
+  },
+  {
+    "segundo": 85,
+    "cpuLoja": 3.8,
+    "cpuMaquina": 6.6,
+    "memoriaMb": 94.9,
+    "atrasoP99Ms": 22
+  },
+  {
+    "segundo": 90,
+    "cpuLoja": 3.8,
+    "cpuMaquina": 8.2,
+    "memoriaMb": 94.9,
+    "atrasoP99Ms": 21.7
+  },
+  {
+    "segundo": 95,
+    "cpuLoja": 4.1,
+    "cpuMaquina": 6.3,
+    "memoriaMb": 94.9,
+    "atrasoP99Ms": 21.6
+  },
+  {
+    "segundo": 100,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 7.6,
+    "memoriaMb": 95,
+    "atrasoP99Ms": 21.1
+  },
+  {
+    "segundo": 105,
+    "cpuLoja": 5.3,
+    "cpuMaquina": 11,
+    "memoriaMb": 94.3,
+    "atrasoP99Ms": 22.4
+  },
+  {
+    "segundo": 110,
+    "cpuLoja": 6.2,
+    "cpuMaquina": 6.3,
+    "memoriaMb": 95,
+    "atrasoP99Ms": 21.6
+  },
+  {
+    "segundo": 115,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 6.9,
+    "memoriaMb": 95,
+    "atrasoP99Ms": 20.7
+  },
+  {
+    "segundo": 120,
+    "cpuLoja": 7.2,
+    "cpuMaquina": 7.8,
+    "memoriaMb": 95,
+    "atrasoP99Ms": 22.1
+  },
+  {
+    "segundo": 125,
+    "cpuLoja": 5.3,
+    "cpuMaquina": 4.2,
+    "memoriaMb": 95.1,
+    "atrasoP99Ms": 22.9
+  },
+  {
+    "segundo": 130,
+    "cpuLoja": 5.9,
+    "cpuMaquina": 20.6,
+    "memoriaMb": 95.2,
+    "atrasoP99Ms": 23.5
+  },
+  {
+    "segundo": 135,
+    "cpuLoja": 4.4,
+    "cpuMaquina": 5.2,
+    "memoriaMb": 95.5,
+    "atrasoP99Ms": 21.7
+  },
+  {
+    "segundo": 140,
+    "cpuLoja": 4.1,
+    "cpuMaquina": 6.5,
+    "memoriaMb": 94.8,
+    "atrasoP99Ms": 21.6
+  },
+  {
+    "segundo": 145,
+    "cpuLoja": 7.2,
+    "cpuMaquina": 9.8,
+    "memoriaMb": 95.5,
+    "atrasoP99Ms": 21.4
+  },
+  {
+    "segundo": 150,
+    "cpuLoja": 3.7,
+    "cpuMaquina": 5.6,
+    "memoriaMb": 95.4,
+    "atrasoP99Ms": 22.2
+  },
+  {
+    "segundo": 155,
+    "cpuLoja": 3.1,
+    "cpuMaquina": 7.3,
+    "memoriaMb": 95.2,
+    "atrasoP99Ms": 20.8
+  },
+  {
+    "segundo": 160,
+    "cpuLoja": 4.4,
+    "cpuMaquina": 4.7,
+    "memoriaMb": 95.5,
+    "atrasoP99Ms": 21.2
+  },
+  {
+    "segundo": 165,
+    "cpuLoja": 5.9,
+    "cpuMaquina": 4.7,
+    "memoriaMb": 95.6,
+    "atrasoP99Ms": 21.1
+  },
+  {
+    "segundo": 170,
+    "cpuLoja": 6.2,
+    "cpuMaquina": 8.3,
+    "memoriaMb": 95.7,
+    "atrasoP99Ms": 21.6
+  },
+  {
+    "segundo": 175,
+    "cpuLoja": 7.2,
+    "cpuMaquina": 8.1,
+    "memoriaMb": 95.7,
+    "atrasoP99Ms": 21.4
+  },
+  {
+    "segundo": 180,
+    "cpuLoja": 6.2,
+    "cpuMaquina": 6.9,
+    "memoriaMb": 94.9,
+    "atrasoP99Ms": 21.7
+  },
+  {
+    "segundo": 185,
+    "cpuLoja": 4.4,
+    "cpuMaquina": 7.1,
+    "memoriaMb": 95.3,
+    "atrasoP99Ms": 21.4
+  },
+  {
+    "segundo": 190,
+    "cpuLoja": 4.1,
+    "cpuMaquina": 4.9,
+    "memoriaMb": 95.4,
+    "atrasoP99Ms": 22.1
+  },
+  {
+    "segundo": 195,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 5.7,
+    "memoriaMb": 95.4,
+    "atrasoP99Ms": 22.4
+  },
+  {
+    "segundo": 200,
+    "cpuLoja": 4.1,
+    "cpuMaquina": 7.8,
+    "memoriaMb": 92.5,
+    "atrasoP99Ms": 21.3
+  },
+  {
+    "segundo": 205,
+    "cpuLoja": 5,
+    "cpuMaquina": 8.3,
+    "memoriaMb": 99.6,
+    "atrasoP99Ms": 23.2
+  },
+  {
+    "segundo": 210,
+    "cpuLoja": 6.2,
+    "cpuMaquina": 4.2,
+    "memoriaMb": 105.2,
+    "atrasoP99Ms": 20.2
+  },
+  {
+    "segundo": 215,
+    "cpuLoja": 1.9,
+    "cpuMaquina": 6.2,
+    "memoriaMb": 105.4,
+    "atrasoP99Ms": 22
+  },
+  {
+    "segundo": 220,
+    "cpuLoja": 3.4,
+    "cpuMaquina": 9.1,
+    "memoriaMb": 105.5,
+    "atrasoP99Ms": 23.2
+  },
+  {
+    "segundo": 225,
+    "cpuLoja": 5,
+    "cpuMaquina": 5.9,
+    "memoriaMb": 105.5,
+    "atrasoP99Ms": 22.1
+  },
+  {
+    "segundo": 230,
+    "cpuLoja": 5,
+    "cpuMaquina": 5.8,
+    "memoriaMb": 105.5,
+    "atrasoP99Ms": 22.3
+  },
+  {
+    "segundo": 235,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 5.2,
+    "memoriaMb": 105.6,
+    "atrasoP99Ms": 20.7
+  },
+  {
+    "segundo": 240,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 6.1,
+    "memoriaMb": 105.6,
+    "atrasoP99Ms": 21.1
+  },
+  {
+    "segundo": 245,
+    "cpuLoja": 5.3,
+    "cpuMaquina": 7.6,
+    "memoriaMb": 105.8,
+    "atrasoP99Ms": 22.2
+  },
+  {
+    "segundo": 250,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 8.5,
+    "memoriaMb": 105.8,
+    "atrasoP99Ms": 22.5
+  },
+  {
+    "segundo": 255,
+    "cpuLoja": 7.8,
+    "cpuMaquina": 7.3,
+    "memoriaMb": 105.8,
+    "atrasoP99Ms": 21.1
+  },
+  {
+    "segundo": 260,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 10,
+    "memoriaMb": 105.9,
+    "atrasoP99Ms": 21.1
+  },
+  {
+    "segundo": 265,
+    "cpuLoja": 6.9,
+    "cpuMaquina": 5.2,
+    "memoriaMb": 105.9,
+    "atrasoP99Ms": 22
+  },
+  {
+    "segundo": 270,
+    "cpuLoja": 5.6,
+    "cpuMaquina": 5.5,
+    "memoriaMb": 104.6,
+    "atrasoP99Ms": 20.9
+  },
+  {
+    "segundo": 275,
+    "cpuLoja": 3.8,
+    "cpuMaquina": 7.6,
+    "memoriaMb": 105,
+    "atrasoP99Ms": 21.3
+  },
+  {
+    "segundo": 280,
+    "cpuLoja": 5,
+    "cpuMaquina": 7.1,
+    "memoriaMb": 105.3,
+    "atrasoP99Ms": 22.2
+  },
+  {
+    "segundo": 285,
+    "cpuLoja": 4.4,
+    "cpuMaquina": 5.9,
+    "memoriaMb": 104.7,
+    "atrasoP99Ms": 21.9
+  },
+  {
+    "segundo": 290,
+    "cpuLoja": 4.4,
+    "cpuMaquina": 27,
+    "memoriaMb": 104.9,
+    "atrasoP99Ms": 21.6
+  },
+  {
+    "segundo": 295,
+    "cpuLoja": 5.3,
+    "cpuMaquina": 66.4,
+    "memoriaMb": 105,
+    "atrasoP99Ms": 22.1
+  },
+  {
+    "segundo": 300,
+    "cpuLoja": 6.6,
+    "cpuMaquina": 78,
+    "memoriaMb": 105,
+    "atrasoP99Ms": 21.5
+  },
+  {
+    "segundo": 305,
+    "cpuLoja": 1.6,
+    "cpuMaquina": 17.3,
+    "memoriaMb": 105,
+    "atrasoP99Ms": 20.7
+  },
+  {
+    "segundo": 310,
+    "cpuLoja": 3.1,
+    "cpuMaquina": 16.2,
+    "memoriaMb": 105.1,
+    "atrasoP99Ms": 21.8
+  },
+  {
+    "segundo": 315,
+    "cpuLoja": 2.2,
+    "cpuMaquina": 16.3,
+    "memoriaMb": 105.1,
+    "atrasoP99Ms": 21.4
+  },
+  {
+    "segundo": 320,
+    "cpuLoja": 1.9,
+    "cpuMaquina": 10.7,
+    "memoriaMb": 105.1,
+    "atrasoP99Ms": 21.5
+  },
+  {
+    "segundo": 325,
+    "cpuLoja": 6.9,
+    "cpuMaquina": 11.1,
+    "memoriaMb": 105.2,
+    "atrasoP99Ms": 22.3
+  },
+  {
+    "segundo": 330,
+    "cpuLoja": 5.3,
+    "cpuMaquina": 6.5,
+    "memoriaMb": 105.7,
+    "atrasoP99Ms": 22
+  },
+  {
+    "segundo": 335,
+    "cpuLoja": 1.9,
+    "cpuMaquina": 5.1,
+    "memoriaMb": 103.8,
+    "atrasoP99Ms": 20.8
+  },
+  {
+    "segundo": 340,
+    "cpuLoja": 4.4,
+    "cpuMaquina": 7,
+    "memoriaMb": 104.3,
+    "atrasoP99Ms": 21.8
+  },
+  {
+    "segundo": 345,
+    "cpuLoja": 4.4,
+    "cpuMaquina": 7.1,
+    "memoriaMb": 104.3,
+    "atrasoP99Ms": 23.5
+  },
+  {
+    "segundo": 350,
+    "cpuLoja": 3.8,
+    "cpuMaquina": 6.4,
+    "memoriaMb": 104.3,
+    "atrasoP99Ms": 24.9
+  },
+  {
+    "segundo": 355,
+    "cpuLoja": 2.2,
+    "cpuMaquina": 7.4,
+    "memoriaMb": 104.3,
+    "atrasoP99Ms": 23.8
+  },
+  {
+    "segundo": 360,
+    "cpuLoja": 0.9,
+    "cpuMaquina": 5.2,
+    "memoriaMb": 104.3,
+    "atrasoP99Ms": 24.4
+  },
+  {
+    "segundo": 365,
+    "cpuLoja": 1,
+    "cpuMaquina": 10.3,
+    "memoriaMb": 104.3,
+    "atrasoP99Ms": 19.5
+  }
+]
