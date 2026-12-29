@@ -4,7 +4,7 @@ Funcionalidade: Carrinho e checkout
   Quero colocar produtos no carrinho e pagar com cartão fictício
   Para concluir uma compra com entrega no meu endereço
 
-  Os dados válidos de endereço e cartão estão em support/config.ts (CHECKOUT_VALIDO).
+  Os dados válidos de endereço e cartão estão em support/dados.ts (CHECKOUT_VALIDO).
   Os cenários negativos mudam apenas os campos indicados na tabela.
 
   Contexto:
